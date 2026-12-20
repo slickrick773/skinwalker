@@ -104,6 +104,7 @@ def main(argv):
     # go with each copy of the page, as the page itself says.
     shutil.copyfile(os.path.join(ROOT, "CREDITS.md"), os.path.join(out, "CREDITS.md"))
     shutil.copyfile(os.path.join(ROOT, "LICENSE"), os.path.join(out, "LICENSE"))
+    shutil.copyfile(os.path.join(ROOT, "DISCLAIMER.md"), os.path.join(out, "DISCLAIMER.md"))
     shutil.copytree(os.path.join(ROOT, "licenses"), os.path.join(out, "licenses"))
     for board, project, env, what in IMAGES:
         where = os.path.join(ROOT, project)

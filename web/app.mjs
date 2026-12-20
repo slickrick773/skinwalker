@@ -60,6 +60,7 @@ async function examine() {
 }
 
 function conclude(finding, lines, heading) {
+  show('taillabel', board.tail ? 'This board\'s address ends' : ''); show('tail', board.tail || ''); $('thisboard').textContent = board.tail || 'not read';
   show('report', lines.join('\n'));
   $('finding').className = finding === D.HEALTHY ? 'good' : 'bad';
   show('finding', `${heading}: ${finding.replaceAll('_', ' ')}`);
@@ -106,7 +107,7 @@ async function catchChip(first, seconds = 30) {
 }
 
 $('connect').onclick = async () => {
-  busy = true; board = null; $('confirm').value = ''; $('agree').checked = $('changeover').checked = false; controls(); $('log').textContent = ''; show('report', ''); show('finding', ''); show('advice', ''); show('heard', ''); bar(0, 1);
+  busy = true; board = null; $('confirm').value = ''; $('agree').checked = $('changeover').checked = false; controls(); $('log').textContent = ''; show('taillabel', ''); show('tail', ''); $('thisboard').textContent = 'connect first'; show('report', ''); show('finding', ''); show('advice', ''); show('heard', ''); bar(0, 1);
   try {
     await letGo();
     say('Choose the board in the list the browser shows. It is called "USB JTAG/serial debug unit". If it flickers in and out of the list, click it the moment it shows: once is enough.');
