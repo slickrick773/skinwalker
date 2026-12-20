@@ -12,6 +12,7 @@ const $ = id => document.getElementById(id);
 const pause = ms => new Promise(done => setTimeout(done, ms));
 let port = null, transport = null, loader = null, facts = null, busy = false;
 let board = null;   // The board that was read: its address tail and what its table is laid out for.
+let lost = false;   // The chosen port is not among the browser's: the board has to be chosen again.
 let missed = 0;   // Tries that found the board gone again: a board that keeps dropping off USB.
 
 function say(text) { $('status').textContent = text; }
@@ -66,6 +67,7 @@ function conclude(finding, lines, heading) {
 }
 
 const ESPRESSIF = 0x303A;   // The USB maker number of the chip's own USB port.
+const GONE = 'The board went away and the browser cannot tell which one came back. Connect again and choose it.';
 const granted = async () => (await navigator.serial.getPorts()).filter(p => p.getInfo().usbVendorId === ESPRESSIF);
 
 // Reach the chip, trying again for a while. A board that restarts over and over
@@ -74,11 +76,15 @@ const granted = async () => (await navigator.serial.getPorts()).filter(p => p.ge
 // that board is tried (checks.mjs, nextPort).
 async function catchChip(first, seconds = 30) {
   const until = Date.now() + seconds * 1000;
-  const others = (await granted()).filter(p => p !== first);
-  let candidate = first, problem = Error('no board appeared');
+  let candidate = first, problem = Error('no board appeared'), goneSince = 0;
   missed = 0;
   while (Date.now() < until) {
-    if (!candidate) { candidate = K.nextPort(first, others, await granted()); if (!candidate) { await pause(50); continue; } }
+    if (!candidate) {
+      candidate = K.nextPort(first, await granted());
+      // Gone for five seconds: it is not coming back as the port that was chosen.
+      if (!candidate) { goneSince ||= Date.now(); if (Date.now() - goneSince > 5000) throw Error(GONE); await pause(50); continue; }
+      goneSince = 0;
+    }
     try {
       port = candidate;
       transport = new Transport(port);
@@ -118,7 +124,7 @@ $('connect').onclick = async () => {
     } catch (problem) {
       log(String(problem?.stack || problem));
       await letGo();
-      if (/not an ESP32-C5|locked/.test(problem.message)) { say(problem.message); return; }
+      if (/not an ESP32-C5|locked|went away/.test(problem.message)) { say(problem.message); return; }
       conclude(D.NO_ANSWER, [], 'Finding');
       say('The chip did not answer.');
       return;
@@ -229,11 +235,9 @@ async function hear(seconds) {
   while (Date.now() < until) {
     let reader = null;
     try {
-      const known = await navigator.serial.getPorts();
-      if (!known.includes(port)) {
-        const same = port.getInfo();
-        port = known.find(p => p.getInfo().usbVendorId === same.usbVendorId && p.getInfo().usbProductId === same.usbProductId) || port;
-      }
+      // Only the port that was chosen: another board of the same kind is never opened in its place.
+      if (!K.nextPort(port, await navigator.serial.getPorts())) { lost = true; await pause(300); continue; }
+      lost = false;
       await port.open({ baudRate: 115200 });
       // Without these two lines raised the board's program keeps its text to itself
       // (measured: 0 of 14 board check lines arrive without them, 14 of 14 with).
@@ -273,7 +277,7 @@ $('listen').onclick = async () => {
       say(K.startWord(table));
     } else {
       show('heard', '');
-      say('Nothing was heard. Press RST once and listen again.');
+      say(lost ? GONE : 'Nothing was heard. Press RST once and listen again.');
     }
   } catch (problem) {
     say(`Listening stopped: ${problem.message}`);
