@@ -9,6 +9,7 @@
 :root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--line:#d5d9e0;--text:#1c2026;--soft:#555e6b;--go:#1f6f43;--stop:#a3261d;--btn:#24406e;--btntext:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#101318;--card:#181c23;--line:#333a46;--text:#e8ebf0;--soft:#a9b1bf;--go:#5fd08f;--stop:#ff8a80;--btn:#3b63a8}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,sans-serif}
 main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
 h1{font-size:34px;margin:0 0 8px}
@@ -23,6 +24,12 @@ label{display:block;margin:14px 0;color:var(--text)}
 input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:8px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}
 #status{font-weight:600;color:var(--text)}
+#tail{font:700 44px/1.1 ui-monospace,monospace;margin:12px 0 0;color:var(--text)}
+#taillabel{margin:12px 0 0}
+#thisboard{font:700 22px/1.2 ui-monospace,monospace;color:var(--text)}
+input[type=text]{font:22px/1.2 ui-monospace,monospace;padding:10px 14px;width:11ch;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.notice{border-color:var(--stop)}
+.notice p{color:var(--text)}
 #finding{font-weight:700;font-size:20px;margin:12px 0 4px}
 #finding.good{color:var(--go)}
 #finding.bad{color:var(--stop)}
@@ -37,12 +44,20 @@ a{color:inherit}
 <h1>Skinwalker flasher</h1>
 <p>Writes Skinwalker to its boards from your browser. Nothing read from a board leaves the browser. Use desktop Chrome or Edge.</p>
 
+<section class="notice">
+<h2>Read this first</h2>
+<p><b>Skinwalker transmits.</b> It sends made-up signals that look like trackers, cameras, drones, hacker tools and fleet routers, so you can check that a detector notices them. Use it only on what is yours or what you have written permission to test, close up and in private, and follow the law where you are. It comes with no warranty.</p>
+<p><a href="DISCLAIMER.md">The whole disclaimer</a>. Writing the firmware means you have read it.</p>
+</section>
+
 <section>
 <h2>1. Connect and check</h2>
-<p>Plug in one board with a USB cable that carries data. Checking changes nothing on the board. The report shows the chip and the end of its address: read it before writing.</p>
+<p>Plug in one board with a USB cable that carries data. Checking changes nothing on the board. The end of the board's address shows large below: that is what you type in step 2.</p>
 <button id="connect">Connect and check</button>
 <p id="status" role="status" aria-live="polite">Ready.</p>
 <progress id="progress" value="0" max="100"></progress>
+<p id="taillabel" hidden>This board's address ends</p>
+<p id="tail" hidden></p>
 <pre id="report" hidden></pre>
 <p id="finding" hidden></p>
 <p id="advice" hidden></p>
@@ -57,7 +72,7 @@ a{color:inherit}
 </select>
 <p>The chip cannot say which board it is soldered to: a handheld image on a XIAO, or the other way round, will not run. Writing the right one afterwards fixes it. A new node joins a handheld from its Nodes page: NEW NODES, ADD.</p>
 <p class="warn">Writing replaces the firmware on the board. Saved settings are kept.</p>
-<p>Type the last three bytes of the address shown above. The page reads the address again just before it writes and stops if it changed.</p>
+<p>To confirm the board, type the end of its address: <span id="thisboard">connect first</span>. The page reads the address again just before it writes and stops if it changed.</p>
 <input type="text" id="confirm" placeholder="xx:xx:xx" autocomplete="off" spellcheck="false" disabled>
 <span id="confirmed"></span>
 <p id="against" class="warn"></p>
