@@ -116,7 +116,8 @@ alerts. A detector nearby may pick the same signals up too.
 ## Build it
 
 The source is all here, the kit it is built on included (`kit/`). You need [PlatformIO](https://platformio.org) and,
-for the desk checks, a C++17 compiler, Python 3 and Node. Without Node the flasher's checks are skipped, and say so. One
+for the desk checks, a C++17 compiler, Python 3 and Node. The checks use `c++` on your PATH.
+They run with GCC on Linux and Apple Clang on macOS. Without Node the flasher's checks are skipped, and say so. One
 check is the maintainer's: it compiles against Lookout's and the kit's development checkouts at commits the public
 copies do not carry, and says it was skipped without them.
 

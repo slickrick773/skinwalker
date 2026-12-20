@@ -1,5 +1,7 @@
 // Skinwalker's themes, crew codes and their gate are Lookout's at the pinned Lookout: place for place
 // and colour for colour. One name differs by the owner's word: the first is SIGNAL TRAIL here.
+// The historical kit pinned by this receiver uses std::snprintf in its keyboard header.
+#include <cstdio>
 #include "lookout_themes.h"
 #include "crew_app.h"
 #include "skinwalker_themes.h"

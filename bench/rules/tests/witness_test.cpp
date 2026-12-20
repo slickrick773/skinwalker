@@ -5,6 +5,7 @@
 #include "profiles.h"
 #include <cassert>
 #include <cstdio>
+#include <string>
 #include <vector>
 
 static std::vector<uint8_t> beaconFrame(const uint8_t* bssid, const char* ssid) {
