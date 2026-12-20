@@ -111,10 +111,12 @@ assert.match(K.startWord(['NODE-ID,TX0,network=1', 'WIFI_BENCH,ready=0,live=0'])
 assert.doesNotMatch(K.startWord(['EMU,state=idle']), /ready/);
 assert.match(page, /say\(K\.startWord\(table\)\);/);
 { const chosen = {}, other = {}, back = {};
-  assert.equal(K.nextPort(chosen, [other], [other, chosen]), chosen);
-  assert.equal(K.nextPort(chosen, [other], [other]), null);
-  assert.equal(K.nextPort(chosen, [other], [other, back]), back); }
-assert.match(page, /K\.nextPort\(first, others, await granted\(\)\)/);
+  assert.equal(K.nextPort(chosen, [other, chosen]), chosen);
+  assert.equal(K.nextPort(chosen, [other]), null);
+  assert.equal(K.nextPort(chosen, [other, back]), null); }
+assert.match(page, /K\.nextPort\(first, await granted\(\)\)/);
+assert.match(page, /K\.nextPort\(port, await navigator\.serial\.getPorts\(\)\)/);
+assert.doesNotMatch(page, /usbProductId/);
 assert.doesNotMatch(page, /remembered/);
 console.log('Flasher checks: an image is held to its own table and the page\'s layouts; the board is named by its owner and read again before writing.');
 '''
