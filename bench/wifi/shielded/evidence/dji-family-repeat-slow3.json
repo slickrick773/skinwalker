@@ -1,0 +1,93 @@
+{
+  "family": "DJI",
+  "expected": 9,
+  "witness_ordinals": [
+    51,
+    53,
+    58,
+    60,
+    67,
+    68,
+    77,
+    78,
+    89
+  ],
+  "lookout_ordinals": [
+    51,
+    53,
+    58,
+    60,
+    67,
+    68,
+    77,
+    78,
+    89
+  ],
+  "classified_as_expected": [
+    51,
+    53,
+    58,
+    60,
+    67,
+    68,
+    77,
+    78,
+    89
+  ],
+  "receiver_passes": 25,
+  "receipt_acknowledged": true,
+  "channels_scanned_per_pass": [
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38
+  ],
+  "visited_channel_one_each_pass": true,
+  "witness_beacons": {
+    "51": 122,
+    "53": 122,
+    "58": 126,
+    "60": 142,
+    "67": 142,
+    "68": 145,
+    "77": 145,
+    "78": 144,
+    "89": 143
+  },
+  "lookout_sightings": {
+    "51": 1,
+    "53": 2,
+    "58": 2,
+    "60": 1,
+    "67": 1,
+    "68": 2,
+    "77": 1,
+    "78": 1,
+    "89": 2
+  },
+  "actor_run": 1332127534,
+  "timing_records": [
+    "EMU,profile=95,timing=3,duration_ms=270000"
+  ]
+}

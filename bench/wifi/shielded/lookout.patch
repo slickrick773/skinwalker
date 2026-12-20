@@ -1,0 +1,39 @@
+diff --git a/firmware/ws_c5_35/src/main.cpp b/firmware/ws_c5_35/src/main.cpp
+index 1d4ca95..721c3ab 100644
+--- a/firmware/ws_c5_35/src/main.cpp
++++ b/firmware/ws_c5_35/src/main.cpp
+@@ -1,3 +1,4 @@
++#include "batch_cases.h"
+ #include "skateboard/core/storage_health.h"
+ // Lookout on the Waveshare ESP32-C5-Touch-LCD-3.5. This file wires the parts
+ // together: board, display, the pages, the scans and the match log. The kit,
+@@ -217,6 +218,20 @@ static void wifiAfterPass(void*,const c5::WifiPassReport& r) {
+     printTiming("wifi_frames",r.listener);
+     const uint32_t slow=worstLoopUs;worstLoopUs=0;
+     size_t listed=0;if(const auto lease=trackerAt->store().acquire())listed=lease->count;
++    if(r.published){
++        auto table=trackerAt->store().acquire();
++        if(table)for(unsigned n=0;n<table->count;++n){
++            const auto& row=table->rows[n];
++            if(row.channel!=1 || strncmp(row.name,"SYNTH V",7))continue;
++            for(unsigned i=0;i<sizeof(cases)/sizeof(*cases);++i){
++                const auto& f=cases[i];
++                if(strcmp(row.name,f.name)||memcmp(row.bssid,f.address,6))continue;
++                bool label=row.watch && !strcmp(watchlist.label(row.watch),f.label);
++                bool tier=row.watch && watchlist.tier(row.watch)==(f.alert?skateboard::core::watchAlert:skateboard::core::watchCorroborate);
++                Serial.printf("L,%u,%u,%d,%d,%d\n",i,row.timesSeen,label,tier,bool(row.hit)==f.alert);
++            }
++        }
++    }
+     Serial.printf("SCAN,pass=%lu,ms=%lu,result=%d,heard=%u,low_band=%u,high_band=%u,probe_frames=%lu,probers_kept=%lu,drones=%lu,probers_marked=%lu,"
+                   "published=%d,listed=%u,found=%lu,replaced=%lu,lost=%lu,matched=%lu,alerted=%lu,"
+                   "worst_loop_us=%lu,internal_free=%u,internal_low=%u,psram_free=%u,stack_left=%lu\n",
+@@ -1164,7 +1179,7 @@ static void step() {
+ #ifdef LOOKOUT_BATTERY_DELIVERY_BENCH
+     const bool want=true;
+ #else
+-    const bool want=theScreen().settings().nodes();
++    const bool want=true;
+ #endif
+     active=!theScreen().settings().listenOnly();
+     if(applied!=(want?1:0)) {

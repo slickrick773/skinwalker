@@ -1,0 +1,78 @@
+{
+  "family": "MOTOROLA SOL",
+  "expected": 7,
+  "witness_ordinals": [
+    24,
+    36,
+    39,
+    55,
+    62,
+    81,
+    83
+  ],
+  "lookout_ordinals": [
+    24,
+    36,
+    39,
+    55,
+    62,
+    81,
+    83
+  ],
+  "classified_as_expected": [
+    24,
+    36,
+    39,
+    55,
+    62,
+    81,
+    83
+  ],
+  "receiver_passes": 20,
+  "receipt_acknowledged": true,
+  "channels_scanned_per_pass": [
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38,
+    38
+  ],
+  "visited_channel_one_each_pass": true,
+  "witness_beacons": {
+    "24": 141,
+    "36": 145,
+    "39": 145,
+    "55": 145,
+    "62": 144,
+    "81": 145,
+    "83": 145
+  },
+  "lookout_sightings": {
+    "24": 1,
+    "36": 2,
+    "39": 1,
+    "55": 1,
+    "62": 1,
+    "81": 2,
+    "83": 1
+  },
+  "actor_run": 3356194636,
+  "timing_records": [
+    "EMU,profile=68,timing=3,duration_ms=210000"
+  ]
+}

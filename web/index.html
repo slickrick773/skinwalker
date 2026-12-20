@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skinwalker flasher</title>
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f9;--card:#fff;--line:#d5d9e0;--text:#1c2026;--soft:#555e6b;--go:#1f6f43;--stop:#a3261d;--btn:#24406e;--btntext:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#101318;--card:#181c23;--line:#333a46;--text:#e8ebf0;--soft:#a9b1bf;--go:#5fd08f;--stop:#ff8a80;--btn:#3b63a8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:34px;margin:0 0 8px}
+h2{font-size:21px;margin:0 0 8px}
+p,li{color:var(--soft)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:20px 0}
+button,select{font:inherit;padding:12px 16px;border-radius:8px;border:1px solid var(--line)}
+button{background:var(--btn);color:var(--btntext);cursor:pointer;margin:8px 8px 0 0}
+button:disabled{opacity:.45;cursor:not-allowed}
+select{width:100%;background:var(--card);color:var(--text)}
+label{display:block;margin:14px 0;color:var(--text)}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:8px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0}
+#status{font-weight:600;color:var(--text)}
+#finding{font-weight:700;font-size:20px;margin:12px 0 4px}
+#finding.good{color:var(--go)}
+#finding.bad{color:var(--stop)}
+#advice{color:var(--text)}
+progress{width:100%;height:12px}
+.warn{color:var(--stop);font-weight:600}
+a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>Skinwalker flasher</h1>
+<p>Writes Skinwalker to its boards from your browser. Nothing read from a board leaves the browser. Use desktop Chrome or Edge.</p>
+
+<section>
+<h2>1. Connect and check</h2>
+<p>Plug in one board with a USB cable that carries data. Checking changes nothing on the board. The report shows the chip and the end of its address: read it before writing.</p>
+<button id="connect">Connect and check</button>
+<p id="status" role="status" aria-live="polite">Ready.</p>
+<progress id="progress" value="0" max="100"></progress>
+<pre id="report" hidden></pre>
+<p id="finding" hidden></p>
+<p id="advice" hidden></p>
+</section>
+
+<section>
+<h2>2. Write</h2>
+<select id="board">
+<option value="">Which image?</option>
+<option value="skinwalker">Skinwalker handheld (Waveshare ESP32-C5-Touch-LCD-3.5)</option>
+<option value="skinwalker-node">Skinwalker node (Seeed XIAO ESP32-C5)</option>
+</select>
+<p>The chip cannot say which board it is soldered to: a handheld image on a XIAO, or the other way round, will not run. Writing the right one afterwards fixes it. A new node joins a handheld from its Nodes page: NEW NODES, ADD.</p>
+<p class="warn">Writing replaces the firmware on the board. Saved settings are kept.</p>
+<p>Type the last three bytes of the address shown above. The page reads the address again just before it writes and stops if it changed.</p>
+<input type="text" id="confirm" placeholder="xx:xx:xx" autocomplete="off" spellcheck="false" disabled>
+<span id="confirmed"></span>
+<p id="against" class="warn"></p>
+<label><input type="checkbox" id="agree" disabled><span id="agreetext">Choose an image first.</span></label>
+<label id="changeoverline" hidden><input type="checkbox" id="changeover">This board carries the other kind's layout. Write this image over it anyway.</label>
+<button id="cure" disabled>Save the first 64 KB, then write</button>
+<button id="listen" disabled>Listen to the board</button>
+<p>Before writing, the first 64 KB of the board is read and sent to your downloads folder; the page cannot see whether your browser kept it. After writing, every piece is read back and compared. A handheld image takes a few minutes at this speed.</p>
+<p class="warn">That saved file is private. It holds the board's saved settings and the key the handheld and its nodes share. Keep it off shared folders and do not post it; delete it once the board is working.</p>
+<pre id="heard" hidden></pre>
+</section>
+
+<section>
+<h2>If the chip does not answer</h2>
+<ol>
+<li>Try another USB cable or port. Many cables carry power only.</li>
+<li>Close anything else that is using the board's serial port.</li>
+<li>Put the board in download mode by hand: <b>hold BOOT, tap RST, release BOOT</b>. Then connect again.</li>
+</ol>
+<details><summary>Connection log</summary><pre id="log"></pre></details>
+</section>
+
+<p>The page code is from the ESP32-C5-BSP's web doctor (MIT) with Espressif's esptool-js 0.7.0; licences are in this folder and in <code>vendor/</code>.</p>
+<p>The images this page writes hold the Arduino core for ESP32 and its libraries, free software under the <a href="licenses/LGPL-2.1.txt">LGPL 2.1</a>, and other people's code under their own licences. What is inside and whose it is: <a href="CREDITS.md">CREDITS.md</a>; every licence's text is in <code>licenses/</code>. To link an image again with a changed core, take its relink zip from <a href="https://github.com/slickrick773/skinwalker/releases">the release</a>.</p>
+</main>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

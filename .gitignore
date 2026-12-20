@@ -1,0 +1,10 @@
+.pio/
+__pycache__/
+*.pyc
+schedule-test
+*.log
+*.jsonl
+# Reviewed synthetic count-only evidence for the reproducible bench.
+!bench/wifi/shielded/evidence/2026-11-20.jsonl
+web/site/
+.claude/

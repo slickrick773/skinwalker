@@ -1,0 +1,153 @@
+diff --git a/firmware/ws_c5_35/platformio.ini b/firmware/ws_c5_35/platformio.ini
+index 1487547..c4057a8 100644
+--- a/firmware/ws_c5_35/platformio.ini
++++ b/firmware/ws_c5_35/platformio.ini
+@@ -36,6 +36,12 @@ extra_scripts =
+ 
+ ; Both scans active, the frame listener, the watchlist and the match log.
+ [env:lookout]
++; Bench only (Skinwalker scenario diagnostics): the scan calls pass through bench_scenario_diag.h.
++build_flags =
++    ${env.build_flags}
++    -Wl,--wrap=esp_wifi_scan_start
++    -Wl,--wrap=esp_wifi_scan_get_ap_num
++    -Wl,--wrap=esp_wifi_scan_get_ap_records
+ 
+ [env:lookout_portrait]
+ build_flags =
+diff --git a/firmware/ws_c5_35/src/bench_scenario_diag.h b/firmware/ws_c5_35/src/bench_scenario_diag.h
+new file mode 100644
+index 0000000..1cb32b6
+--- /dev/null
++++ b/firmware/ws_c5_35/src/bench_scenario_diag.h
+@@ -0,0 +1,102 @@
++// Bench only, never the product: Skinwalker's channel 6/9 scenario bench, the diagnostic lines.
++// For channels 6 and 9, what the scan's own visit to that channel came to, so a miss can be put
++// down to the air, the driver's list or what came after it. One LD line per channel after each
++// published Wi-Fi pass, before its SCAN line:
++//   LD,pass=P,channel=C,visits=V,scan_rc=R,ap_num=N,taken=T,records_rc=E,heap=H,frames=F,
++//      control_frames=K,control_listed=L,over=O
++// visits: scan calls for the channel this pass. scan_rc: the last call's return (0 is ESP_OK).
++// ap_num: records the driver said it had for the channel. taken: records handed over.
++// records_rc: esp_wifi_scan_get_ap_records' return, -1 when it was not called.
++// heap: internal free bytes right after the scan call returned (the lowest of the visits).
++// frames: frames the listener's tap saw on the channel during its scan calls. control_frames:
++// of those, management frames sent by the channel's control network. control_listed: 1 when
++// the control network was among the records taken on this channel's visit. over: the pass's
++// RECON networks `over`. Counts only; the control addresses are the scenario's made-up ones.
++#pragma once
++#include <atomic>
++#include <cstddef>
++#include <cstdint>
++#include <cstring>
++
++namespace benchdiag {
++struct Channel {
++    uint8_t number;
++    uint8_t control[6];
++    uint32_t visits=0,apNum=0,taken=0,heap=0;
++    int32_t scanRc=0,recordsRc=-1;
++    bool listed=false;
++    std::atomic<uint32_t> frames{0},controlFrames{0};
++};
++inline Channel channels[2]={{6,{0x02,0,0,0x50,0,0x6C}},{9,{0x02,0,0,0x51,0,0x6C}}};
++inline std::atomic<uint8_t> dwell{0};     // The channel a scan call is on now, 0 between calls.
++inline uint8_t listing=0;                 // The channel whose results are being taken (scan task only).
++inline Channel* find(uint8_t number) {
++    for(auto& c:channels)if(c.number==number)return &c;
++    return nullptr;
++}
++// The scan task, around each scan call and the taking of its results.
++inline void scanBegins(uint8_t channel) {listing=0;dwell.store(find(channel)?channel:0,std::memory_order_relaxed);}
++inline void scanReturned(uint8_t channel,int32_t rc,uint32_t heapFree) {
++    dwell.store(0,std::memory_order_relaxed);
++    Channel* c=find(channel);
++    if(!c)return;
++    c->heap=c->visits?(heapFree<c->heap?heapFree:c->heap):heapFree;
++    ++c->visits;c->scanRc=rc;listing=rc==0?channel:0;
++}
++inline void apNum(uint16_t found) {if(Channel* c=find(listing))c->apNum+=found;}
++// `bssid(i)` gives the six-byte address of record i.
++template<class Bssid> void records(int32_t rc,uint16_t count,Bssid bssid) {
++    Channel* c=find(listing);
++    if(!c)return;
++    c->recordsRc=rc;
++    if(rc)return;
++    c->taken+=count;
++    for(uint16_t i=0;i<count;++i)if(!std::memcmp(bssid(i),c->control,6))c->listed=true;
++}
++// The listener's tap, on the driver's task: a frame heard on `channel`.
++inline void frame(uint8_t channel,bool management,const uint8_t* payload,uint16_t length) {
++    const uint8_t on=dwell.load(std::memory_order_relaxed);
++    if(!on || channel!=on)return;
++    Channel* c=find(on);
++    if(!c)return;
++    c->frames.fetch_add(1,std::memory_order_relaxed);
++    if(management && length>=16 && !std::memcmp(payload+10,c->control,6))c->controlFrames.fetch_add(1,std::memory_order_relaxed);
++}
++// After each pass, on the scan task: the lines when it was published, then a fresh start.
++template<class Out> void pass(Out& out,unsigned long number,bool published,unsigned long over) {
++    for(auto& c:channels) {
++        if(published)
++            out.printf("LD,pass=%lu,channel=%u,visits=%lu,scan_rc=%ld,ap_num=%lu,taken=%lu,records_rc=%ld,heap=%lu,frames=%lu,control_frames=%lu,control_listed=%d,over=%lu\n",
++                       number,unsigned(c.number),static_cast<unsigned long>(c.visits),static_cast<long>(c.scanRc),static_cast<unsigned long>(c.apNum),
++                       static_cast<unsigned long>(c.taken),static_cast<long>(c.recordsRc),static_cast<unsigned long>(c.heap),
++                       static_cast<unsigned long>(c.frames.load(std::memory_order_relaxed)),
++                       static_cast<unsigned long>(c.controlFrames.load(std::memory_order_relaxed)),c.listed?1:0,over);
++        c.visits=c.apNum=c.taken=c.heap=0;c.scanRc=0;c.recordsRc=-1;c.listed=false;
++        c.frames.store(0,std::memory_order_relaxed);c.controlFrames.store(0,std::memory_order_relaxed);
++    }
++}
++}
++
++#ifndef BENCHDIAG_NO_WRAP
++// Link wrappers (-Wl,--wrap in env:lookout): the calls pass straight through.
++extern "C" esp_err_t __real_esp_wifi_scan_start(const wifi_scan_config_t*,bool);
++extern "C" esp_err_t __real_esp_wifi_scan_get_ap_num(uint16_t*);
++extern "C" esp_err_t __real_esp_wifi_scan_get_ap_records(uint16_t*,wifi_ap_record_t*);
++extern "C" esp_err_t __wrap_esp_wifi_scan_start(const wifi_scan_config_t* config,bool block) {
++    const uint8_t channel=config?config->channel:0;
++    benchdiag::scanBegins(channel);
++    const esp_err_t rc=__real_esp_wifi_scan_start(config,block);
++    benchdiag::scanReturned(channel,rc,static_cast<uint32_t>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL)));
++    return rc;
++}
++extern "C" esp_err_t __wrap_esp_wifi_scan_get_ap_num(uint16_t* number) {
++    const esp_err_t rc=__real_esp_wifi_scan_get_ap_num(number);
++    if(rc==ESP_OK && number)benchdiag::apNum(*number);
++    return rc;
++}
++extern "C" esp_err_t __wrap_esp_wifi_scan_get_ap_records(uint16_t* number,wifi_ap_record_t* records) {
++    const esp_err_t rc=__real_esp_wifi_scan_get_ap_records(number,records);
++    benchdiag::records(rc,rc==ESP_OK && number && records?*number:0,[records](uint16_t i){return records[i].bssid;});
++    return rc;
++}
++#endif
+diff --git a/firmware/ws_c5_35/src/main.cpp b/firmware/ws_c5_35/src/main.cpp
+index 7335f6a..589b45a 100644
+--- a/firmware/ws_c5_35/src/main.cpp
++++ b/firmware/ws_c5_35/src/main.cpp
+@@ -100,6 +100,7 @@ static lookout::recon::BleWatchEntry bleWatchEntries[bleShipped+1]={};     // On
+ // The names are in src/name_watchlist.h, with where each comes from.
+ static lookout::recon::Watchlist watchlist{watchEntries,watchShipped,bleWatchEntries,bleShipped,lookout::nameWatchShippedEntries,lookout::nameWatchShipped};
+ #include "bench_scenario_readout.h"
++#include "bench_scenario_diag.h"
+ static volatile uint32_t worstLoopUs=0;          // The UI loop's slowest pass since the last SCAN line.
+ #ifndef LOOKOUT_WIFI_SCAN_ACTIVE
+ #define LOOKOUT_WIFI_SCAN_ACTIVE 1
+@@ -447,6 +448,7 @@ static void wifiAfterPass(void*,const c5::WifiPassReport& r) {
+         Serial.printf("RECON,listener_gate,admitted=%lu,turned_away=%lu,quarantined=%d,recovered=%d,quarantines=%lu\n",static_cast<unsigned long>(r.framesAdmitted),
+                       static_cast<unsigned long>(r.framesTurnedAway),r.quarantined,r.recovered,static_cast<unsigned long>(c5::WifiScan::quarantines()));
+     if(r.published){const auto lease=trackerAt->store().acquire();benchscenario::networks(static_cast<unsigned long>(r.pass),lease.operator->());}
++    benchdiag::pass(Serial,static_cast<unsigned long>(r.pass),r.published,static_cast<unsigned long>(r.networks.over));
+     printTiming("wifi_frames",r.listener);
+     const uint32_t slow=worstLoopUs;worstLoopUs=0;
+     size_t listed=0;if(const auto lease=trackerAt->store().acquire())listed=lease->count;
+@@ -1282,6 +1284,7 @@ template<class Use> static void take(Use use) {
+ }
+ // Every frame the listener hears, to whatever wants it: the capture file and FIND.
+ static void everyFrame(const wifi_promiscuous_pkt_t* packet,wifi_promiscuous_pkt_type_t type) {
++    benchdiag::frame(static_cast<uint8_t>(packet->rx_ctrl.channel),type==WIFI_PKT_MGMT,packet->payload,static_cast<uint16_t>(packet->rx_ctrl.sig_len));
+ #ifdef LOOKOUT_LOW_MARK_BENCH
+     lowmark::listenerFrame();
+ #endif

@@ -1,0 +1,21 @@
+diff --git a/platform/esp32-c5/wifi_scan.h b/platform/esp32-c5/wifi_scan.h
+index f60252d..1dfa137 100644
+--- a/platform/esp32-c5/wifi_scan.h
++++ b/platform/esp32-c5/wifi_scan.h
+@@ -55,6 +55,7 @@ struct WifiScanConfig {
+ };
+ // What one pass came to, handed over after its tables are published.
+ struct WifiPassReport {
++    unsigned channelsScanned{}; bool visitedOne{};
+     uint32_t fromOthers=0;       // Networks in this pass that another radio reported and this one did not hear.
+     uint32_t pass=0,tookMs=0;
+     int16_t found=0;             // Networks taken from the driver, or -1: no channel would scan.
+@@ -249,7 +250,7 @@ private:
+                 if(only && channel!=only)continue;
+                 config.channel=channel;
+                 if(esp_wifi_scan_start(&config,true)!=ESP_OK)continue;     // Not a channel here, or the radio was busy: the next one.
+-                ++scanned;
++                ++scanned; report.channelsScanned=scanned; if(channel==1)report.visitedOne=true;
+                 uint16_t found=0;esp_wifi_scan_get_ap_num(&found);         // What this channel found, before any is taken.
+                 networksAsked+=found;
+                 uint16_t got=static_cast<uint16_t>(most-total);

@@ -1,0 +1,306 @@
+case,kind,rule_group,match_evidence,lookout_label,rule_tier,profile,radio,address,name
+0,vendor,Vendor prefix,0008B8/24,EF JOHNSON,Alert,39,wifi,0008B8B00A01,EF JOHNSON
+1,vendor,Vendor prefix,0009BC/24,UTILITY INC,Alert,40,wifi,0009BCB00A02,UTILITY A
+2,vendor,Vendor prefix,0016ED/24,UTILITY INC,Alert,41,wifi,0016EDB00A03,UTILITY B
+3,vendor,Vendor prefix,001C3C/24,SEON DESIGN,Alert,43,wifi,001C3CB00A05,SEON DESIGN
+4,vendor,Vendor prefix,001D96/24,WATCHGUARD VID,Alert,44,wifi,001D96000B00,V00
+5,vendor,Vendor prefix,001F4F/24,THINKWARE,Alert,152,wifi,001F4F000B6C,V108
+6,vendor,Vendor prefix,0023BD/24,DIGITAL ALLY,Alert,45,wifi,0023BD000B01,V01
+7,vendor,Vendor prefix,002439/24,DIGITAL BARR,Alert,46,wifi,002439000B02,V02
+8,vendor,Vendor prefix,002542/24,BLACKVUE,Alert,147,wifi,002542000B67,V103
+9,vendor,Vendor prefix,0025DF/24,AXON,Alert,47,wifi,0025DF000B03,V03
+10,vendor,Vendor prefix,00307E/24,REDFLEX,Alert,49,wifi,00307E000B05,V05
+11,vendor,Vendor prefix,0050C26DC/36,L3 MOBILEVIS,Alert,244,wifi,0050C26DCBC8,V200
+12,vendor,Vendor prefix,0050C2A4B/36,L3 MOBILEVIS,Alert,245,wifi,0050C2A4BBC9,V201
+13,vendor,Vendor prefix,044169/24,GOPRO,Alert,136,wifi,044169000B5C,V92
+14,vendor,Vendor prefix,045747/24,GOPRO,Alert,137,wifi,045747000B5D,V93
+15,vendor,Vendor prefix,083C030/28,FEDERAL SIGNAL,Alert,51,wifi,083C03000B07,V07
+16,vendor,Vendor prefix,0CFA22/24,FLIPPER,Alert,309,wifi,0CFA22000BCA,V202
+17,vendor,Vendor prefix,1C8259D/28,STALKER RADAR,Alert,52,wifi,1C8259D00B08,V08
+18,vendor,Vendor prefix,201F55/24,DJI OSMO,Alert,135,wifi,201F55000B5B,V91
+19,vendor,Vendor prefix,2474F7/24,GOPRO,Alert,138,wifi,2474F7000B5E,V94
+20,vendor,Vendor prefix,28EA5B/24,SAMSARA,Alert,53,wifi,28EA5B000B09,V09
+21,vendor,Vendor prefix,3873EA0/28,L3 MOBILEVIS,Alert,54,wifi,3873EA000B0A,V10
+22,vendor,Vendor prefix,4427F3/24,70MAI,Alert,145,wifi,4427F3000B65,V101
+23,vendor,Vendor prefix,48468D/24,ZEPCAM,Alert,55,wifi,48468D000B0B,V11
+24,vendor,Vendor prefix,5491AF4/28,DDPAI,Alert,148,wifi,5491AF400B68,V104
+25,vendor,Vendor prefix,58E876C/28,KUSTOM SIGNALS,Alert,56,wifi,58E876C00B0C,V12
+26,vendor,Vendor prefix,6C1811/24,DECATUR ELEC,Alert,57,wifi,6C1811000B0D,V13
+27,vendor,Vendor prefix,70B3D51C5/36,ELSAG,Alert,58,wifi,70B3D51C5B0E,V14
+28,vendor,Vendor prefix,70B3D588A/36,PERCEPTICS,Alert,59,wifi,70B3D588AB0F,V15
+29,vendor,Vendor prefix,9C83BF/24,PRO-VISION,Alert,60,wifi,9C83BF000B10,V16
+30,vendor,Vendor prefix,AC04AA/24,GOPRO,Alert,139,wifi,AC04AA000B5F,V95
+31,vendor,Vendor prefix,AC611E/24,DJI OSMO,Alert,310,wifi,AC611E000BCB,V203
+32,vendor,Vendor prefix,B41E52/24,FLOCK SAFETY,Alert,61,wifi,B41E52000B11,V17
+33,vendor,Vendor prefix,B859C8/24,70MAI,Alert,146,wifi,B859C8000B66,V102
+34,vendor,Vendor prefix,C0D391E/28,SAMSARA,Alert,62,wifi,C0D391E00B12,V18
+35,vendor,Vendor prefix,C4A5591/28,MOTIVE,Alert,149,wifi,C4A559100B69,V105
+36,vendor,Vendor prefix,C4F122/24,NEXAR,Alert,151,wifi,C4F122000B6B,V107
+37,vendor,Vendor prefix,CCC2613/28,NETRADYNE,Alert,150,wifi,CCC261300B6A,V106
+38,vendor,Vendor prefix,D411D6/24,SHOTSPOTTER,Alert,63,wifi,D411D6000B13,V19
+39,vendor,Vendor prefix,D43260/24,GOPRO,Alert,140,wifi,D43260000B60,V96
+40,vendor,Vendor prefix,D4D919/24,GOPRO,Alert,141,wifi,D4D919000B61,V97
+41,vendor,Vendor prefix,D89685/24,GOPRO,Alert,142,wifi,D89685000B62,V98
+42,vendor,Vendor prefix,F05582/24,INSTA360,Alert,144,wifi,F05582000B64,V100
+43,vendor,Vendor prefix,F4DD9E/24,GOPRO,Alert,143,wifi,F4DD9E000B63,V99
+44,vendor,Vendor prefix,FC019E/24,VIEVU,Alert,64,wifi,FC019E000B14,V20
+45,vendor,Vendor prefix,FCDB21/24,SAMSARA,Alert,65,wifi,FCDB21000B15,V21
+46,vendor,Vendor prefix,0000C3/24,HARRIS,Corroborate,66,wifi,0000C3000B16,V22
+47,vendor,Vendor prefix,0002D1/24,VIVOTEK,Corroborate,214,wifi,0002D1000BAA,V170
+48,vendor,Vendor prefix,000322/24,IDIS,Corroborate,179,wifi,000322000B87,V135
+49,vendor,Vendor prefix,0003C5/24,MOBOTIX,Corroborate,184,wifi,0003C5000B8C,V140
+50,vendor,Vendor prefix,00044C/24,JENOPTIK,Corroborate,67,wifi,00044C000B17,V23
+51,vendor,Vendor prefix,00047D/24,MOTOROLA SOL,Corroborate,68,wifi,00047D000B18,V24
+52,vendor,Vendor prefix,0006EC/24,HARRIS,Corroborate,69,wifi,0006EC000B19,V25
+53,vendor,Vendor prefix,000918/24,HANWHA,Corroborate,174,wifi,000918000B82,V130
+54,vendor,Vendor prefix,000A3E/24,EADS TELECOM,Corroborate,70,wifi,000A3E000B1A,V26
+55,vendor,Vendor prefix,000AB1/24,GENETEC,Corroborate,71,wifi,000AB1000B1B,V27
+56,vendor,Vendor prefix,000D4F/24,KENWOOD,Corroborate,72,wifi,000D4F000B1C,V28
+57,vendor,Vendor prefix,000DCA/24,TAIT,Corroborate,73,wifi,000DCA000B1D,V29
+58,vendor,Vendor prefix,000E06/24,TEAM SIMOCO,Corroborate,74,wifi,000E06000B1E,V30
+59,vendor,Vendor prefix,000F7C/24,ACTI,Corroborate,153,wifi,000F7C000B6D,V109
+60,vendor,Vendor prefix,000FFC/24,LILIN,Corroborate,180,wifi,000FFC000B88,V136
+61,vendor,Vendor prefix,0010BE/24,MARCH NETWORKS,Corroborate,182,wifi,0010BE000B8A,V138
+62,vendor,Vendor prefix,00116E/24,PEPLINK,Corroborate,238,wifi,00116E000BC2,V194
+63,vendor,Vendor prefix,00121C/24,PARROT,Corroborate,228,wifi,00121C000BB8,V184
+64,vendor,Vendor prefix,001281/24,MARCH NETWORKS,Corroborate,183,wifi,001281000B8B,V139
+65,vendor,Vendor prefix,0012E0/24,CODAN,Corroborate,75,wifi,0012E0000B1F,V31
+66,vendor,Vendor prefix,0013E2/24,GEOVISION,Corroborate,173,wifi,0013E2000B81,V129
+67,vendor,Vendor prefix,00143E/24,AIRLINK,Corroborate,42,wifi,00143EB00A04,AIRLINK
+68,vendor,Vendor prefix,001491/24,CODAN RADIO,Corroborate,76,wifi,001491000B20,V32
+69,vendor,Vendor prefix,0015FF/24,INSEEGO,Corroborate,233,wifi,0015FF000BBD,V189
+70,vendor,Vendor prefix,001728/24,SELEX COMMS,Corroborate,77,wifi,001728000B21,V33
+71,vendor,Vendor prefix,00173D/24,NEOLOGY,Corroborate,78,wifi,00173D000B22,V34
+72,vendor,Vendor prefix,0017F3/24,HARRIS,Corroborate,79,wifi,0017F3000B23,V35
+73,vendor,Vendor prefix,001885/24,MOTOROLA SOL,Corroborate,80,wifi,001885000B24,V36
+74,vendor,Vendor prefix,0018C2/24,FIRETIDE,Corroborate,311,wifi,0018C2000BCC,V204
+75,vendor,Vendor prefix,001A08/24,SIMOCO,Corroborate,81,wifi,001A08000B25,V37
+76,vendor,Vendor prefix,001ADD/24,PEPLINK,Corroborate,239,wifi,001ADD000BC3,V195
+77,vendor,Vendor prefix,001E96/24,SEPURA,Corroborate,82,wifi,001E96000B26,V38
+78,vendor,Vendor prefix,001F54/24,LOREX,Corroborate,181,wifi,001F54000B89,V137
+79,vendor,Vendor prefix,001F92/24,MOTOROLA SOL,Corroborate,83,wifi,001F92000B27,V39
+80,vendor,Vendor prefix,001F9C/24,HAVIS,Corroborate,84,wifi,001F9C000B28,V40
+81,vendor,Vendor prefix,0022AF/24,SAFETY VISION,Corroborate,85,wifi,0022AF000B29,V41
+82,vendor,Vendor prefix,0023B9/24,AIRBUS D&S,Corroborate,86,wifi,0023B9000B2A,V42
+83,vendor,Vendor prefix,0024E6/24,IN MOTION TECH,Corroborate,87,wifi,0024E6000B2B,V43
+84,vendor,Vendor prefix,00267E/24,PARROT,Corroborate,229,wifi,00267E000BB9,V185
+85,vendor,Vendor prefix,0026B3/24,THALES,Corroborate,88,wifi,0026B3000B2C,V44
+86,vendor,Vendor prefix,003044/24,CRADLEPOINT,Corroborate,48,wifi,003044000B04,V04
+87,vendor,Vendor prefix,00408C/24,AXIS,Corroborate,161,wifi,00408C000B75,V117
+88,vendor,Vendor prefix,0040DE/24,ELSAG DATAMAT,Corroborate,89,wifi,0040DE000B2D,V45
+89,vendor,Vendor prefix,0050C2BE7/36,GENETEC,Corroborate,90,wifi,0050C2BE7B2E,V46
+90,vendor,Vendor prefix,00651E/24,AMCREST,Corroborate,154,wifi,00651E000B6E,V110
+91,vendor,Vendor prefix,0090C7/24,ICOM,Corroborate,91,wifi,0090C7000B2F,V47
+92,vendor,Vendor prefix,00A0D5/24,SIERRA WIRELES,Corroborate,92,wifi,00A0D5000B30,V48
+93,vendor,Vendor prefix,00B463/24,RING,Corroborate,187,wifi,00B463000B8F,V143
+94,vendor,Vendor prefix,00BF15/24,GENETEC,Corroborate,93,wifi,00BF15000B31,V49
+95,vendor,Vendor prefix,00E01C/24,CRADLEPOINT,Corroborate,50,wifi,00E01C000B06,V06
+96,vendor,Vendor prefix,00E06A/24,KAPSCH,Corroborate,94,wifi,00E06A000B32,V50
+97,vendor,Vendor prefix,045C06/24,ZMODO,Corroborate,221,wifi,045C06000BB1,V177
+98,vendor,Vendor prefix,04A85A/24,DJI,Corroborate,95,wifi,04A85A000B33,V51
+99,vendor,Vendor prefix,04C3E69/28,EKIN,Corroborate,96,wifi,04C3E6900B34,V52
+100,vendor,Vendor prefix,0C0EC14/28,SWANN,Corroborate,204,wifi,0C0EC1400BA0,V160
+101,vendor,Vendor prefix,0C9AE6/24,DJI,Corroborate,97,wifi,0C9AE6000B35,V53
+102,vendor,Vendor prefix,0CBF15/24,GENETEC,Corroborate,98,wifi,0CBF15000B36,V54
+103,vendor,Vendor prefix,1056CA/24,PEPLINK,Corroborate,240,wifi,1056CA000BC4,V196
+104,vendor,Vendor prefix,10746F/24,MOTOROLA SOL,Corroborate,99,wifi,10746F000B37,V55
+105,vendor,Vendor prefix,14BA88/24,UNIVIEW,Corroborate,209,wifi,14BA88000BA5,V165
+106,vendor,Vendor prefix,187F88/24,RING,Corroborate,188,wifi,187F88000B90,V144
+107,vendor,Vendor prefix,18EE86/24,INSEEGO,Corroborate,234,wifi,18EE86000BBE,V190
+108,vendor,Vendor prefix,242BD6/24,RING,Corroborate,189,wifi,242BD6000B91,V145
+109,vendor,Vendor prefix,2880A2/24,INSEEGO,Corroborate,235,wifi,2880A2000BBF,V191
+110,vendor,Vendor prefix,28A331/24,SIERRA WIRELES,Corroborate,100,wifi,28A331000B38,V56
+111,vendor,Vendor prefix,2C4205/24,LYTX,Corroborate,101,wifi,2C4205000B39,V57
+112,vendor,Vendor prefix,2CAA8E/24,WYZE,Corroborate,215,wifi,2CAA8E000BAB,V171
+113,vendor,Vendor prefix,343EA4/24,RING,Corroborate,190,wifi,343EA4000B92,V146
+114,vendor,Vendor prefix,3446632/28,AMCREST,Corroborate,155,wifi,344663200B6F,V111
+115,vendor,Vendor prefix,3491F0/24,DJI,Corroborate,223,wifi,3491F0000BB3,V179
+116,vendor,Vendor prefix,34D262/24,DJI,Corroborate,102,wifi,34D262000B3A,V58
+117,vendor,Vendor prefix,381D14/24,SKYDIO,Corroborate,103,wifi,381D14000B3B,V59
+118,vendor,Vendor prefix,3CA070/24,BLINK,Corroborate,165,wifi,3CA070000B79,V121
+119,vendor,Vendor prefix,3CDA6D/24,TIANDY,Corroborate,206,wifi,3CDA6D000BA2,V162
+120,vendor,Vendor prefix,44B423/24,HANWHA,Corroborate,175,wifi,44B423000B83,V131
+121,vendor,Vendor prefix,481CB9/24,DJI,Corroborate,104,wifi,481CB9000B3C,V60
+122,vendor,Vendor prefix,486264/24,ARLO,Corroborate,158,wifi,486264000B72,V114
+123,vendor,Vendor prefix,48E3C3/24,JENOPTIK,Corroborate,105,wifi,48E3C3000B3D,V61
+124,vendor,Vendor prefix,48EA63/24,UNIVIEW,Corroborate,210,wifi,48EA63000BA6,V166
+125,vendor,Vendor prefix,4C43F6/24,DJI,Corroborate,224,wifi,4C43F6000BB4,V180
+126,vendor,Vendor prefix,4CCC34/24,MOTOROLA SOL,Corroborate,106,wifi,4CCC34000B3E,V62
+127,vendor,Vendor prefix,50139D/24,SIERRA WIRELES,Corroborate,107,wifi,50139D000B3F,V63
+128,vendor,Vendor prefix,50DF95/24,LYTX,Corroborate,108,wifi,50DF95000B40,V64
+129,vendor,Vendor prefix,50E467/24,RING,Corroborate,191,wifi,50E467000B93,V147
+130,vendor,Vendor prefix,54E019/24,RING,Corroborate,192,wifi,54E019000B94,V148
+131,vendor,Vendor prefix,5894CF/24,VERTEX STD LMR,Corroborate,109,wifi,5894CF000B41,V65
+132,vendor,Vendor prefix,58A748/24,LYTX,Corroborate,110,wifi,58A748000B42,V66
+133,vendor,Vendor prefix,58B858/24,DJI,Corroborate,111,wifi,58B858000B43,V67
+134,vendor,Vendor prefix,5C475E/24,RING,Corroborate,193,wifi,5C475E000B95,V149
+135,vendor,Vendor prefix,5CF207/24,SPECO,Corroborate,203,wifi,5CF207000B9F,V159
+136,vendor,Vendor prefix,60601F/24,DJI,Corroborate,112,wifi,60601F000B44,V68
+137,vendor,Vendor prefix,6433B54/28,EAGLE EYE,Corroborate,172,wifi,6433B5400B80,V128
+138,vendor,Vendor prefix,6469BC/24,HYTERA,Corroborate,113,wifi,6469BC000B45,V69
+139,vendor,Vendor prefix,649A63/24,RING,Corroborate,194,wifi,649A63000B96,V150
+140,vendor,Vendor prefix,64CE6E/24,SIERRA WIRELES,Corroborate,114,wifi,64CE6E000B46,V70
+141,vendor,Vendor prefix,68DA73B/28,GAMBER-JOHNSON,Corroborate,115,wifi,68DA73B00B47,V71
+142,vendor,Vendor prefix,68F0D0/24,SKYBELL,Corroborate,200,wifi,68F0D0000B9C,V156
+143,vendor,Vendor prefix,6CA3D3/24,PEPLINK,Corroborate,241,wifi,6CA3D3000BC5,V197
+144,vendor,Vendor prefix,6CF17E/24,UNIVIEW,Corroborate,211,wifi,6CF17E000BA7,V167
+145,vendor,Vendor prefix,701AD5/24,AVIGILON ALTA,Corroborate,116,wifi,701AD5000B48,V72
+146,vendor,Vendor prefix,70AD43/24,BLINK,Corroborate,166,wifi,70AD43000B7A,V122
+147,vendor,Vendor prefix,70B3D5521/36,SELEX ES,Corroborate,117,wifi,70B3D5521B49,V73
+148,vendor,Vendor prefix,70B3D5F5E/36,SELEX ES,Corroborate,118,wifi,70B3D5F5EB4A,V74
+149,vendor,Vendor prefix,70E46E/24,LYTX,Corroborate,119,wifi,70E46E000B4B,V75
+150,vendor,Vendor prefix,741348/24,BLINK,Corroborate,167,wifi,741348000B7B,V123
+151,vendor,Vendor prefix,74AB93/24,BLINK,Corroborate,168,wifi,74AB93000B7C,V124
+152,vendor,Vendor prefix,780C71/24,INSEEGO,Corroborate,236,wifi,780C71000BC0,V192
+153,vendor,Vendor prefix,7C78B2/24,WYZE,Corroborate,216,wifi,7C78B2000BAC,V172
+154,vendor,Vendor prefix,80482C/24,WYZE,Corroborate,217,wifi,80482C000BAD,V173
+155,vendor,Vendor prefix,84DB2F/24,SIERRA WIRELES,Corroborate,120,wifi,84DB2F000B4C,V76
+156,vendor,Vendor prefix,88263F/24,UNIVIEW,Corroborate,212,wifi,88263F000BA8,V168
+157,vendor,Vendor prefix,882985/24,DJI,Corroborate,121,wifi,882985000B4D,V77
+158,vendor,Vendor prefix,8C5823/24,DJI,Corroborate,122,wifi,8C5823000B4E,V78
+159,vendor,Vendor prefix,9003B7/24,PARROT,Corroborate,230,wifi,9003B7000BBA,V186
+160,vendor,Vendor prefix,903AE6/24,PARROT,Corroborate,231,wifi,903AE6000BBB,V187
+161,vendor,Vendor prefix,90486C/24,RING,Corroborate,195,wifi,90486C000B97,V151
+162,vendor,Vendor prefix,947BBE/24,UBICQUIA,Corroborate,123,wifi,947BBE000B4F,V79
+163,vendor,Vendor prefix,9C066E/24,HYTERA,Corroborate,124,wifi,9C066E000B50,V80
+164,vendor,Vendor prefix,9C54DA/24,SKYBELL,Corroborate,201,wifi,9C54DA000B9D,V157
+165,vendor,Vendor prefix,9C5A8A/24,DJI,Corroborate,225,wifi,9C5A8A000BB5,V181
+166,vendor,Vendor prefix,9C7613/24,RING,Corroborate,196,wifi,9C7613000B98,V152
+167,vendor,Vendor prefix,9C862B/24,MOTOROLA SOL,Corroborate,125,wifi,9C862B000B51,V81
+168,vendor,Vendor prefix,9C8ECD/24,AMCREST,Corroborate,156,wifi,9C8ECD000B70,V112
+169,vendor,Vendor prefix,A0143D/24,PARROT,Corroborate,232,wifi,A0143D000BBC,V188
+170,vendor,Vendor prefix,A06032/24,AMCREST,Corroborate,157,wifi,A06032000B71,V113
+171,vendor,Vendor prefix,A0FF0C/24,HIKVISION,Corroborate,177,wifi,A0FF0C000B85,V133
+172,vendor,Vendor prefix,A41162/24,ARLO,Corroborate,159,wifi,A41162000B73,V115
+173,vendor,Vendor prefix,A4DA222/28,WYZE,Corroborate,218,wifi,A4DA22200BAE,V174
+174,vendor,Vendor prefix,A8C0EA/24,PEPLINK,Corroborate,242,wifi,A8C0EA000BC6,V198
+175,vendor,Vendor prefix,A8DC5A/24,DIGITAL WDOG,Corroborate,171,wifi,A8DC5A000B7F,V127
+176,vendor,Vendor prefix,AC9FC3/24,RING,Corroborate,197,wifi,AC9FC3000B99,V153
+177,vendor,Vendor prefix,ACCC8E/24,AXIS,Corroborate,162,wifi,ACCC8E000B76,V118
+178,vendor,Vendor prefix,B030C8/24,TEAL DRONES,Corroborate,312,wifi,B030C8000BCD,V205
+179,vendor,Vendor prefix,B8A44F/24,AXIS,Corroborate,163,wifi,B8A44F000B77,V119
+180,vendor,Vendor prefix,B8E28C/24,MOTOROLA SOL,Corroborate,127,wifi,B8E28C000B53,V83
+181,vendor,Vendor prefix,BC516C/24,TIANDY,Corroborate,207,wifi,BC516C000BA3,V163
+182,vendor,Vendor prefix,BC51FE/24,SWANN,Corroborate,205,wifi,BC51FE000BA1,V161
+183,vendor,Vendor prefix,BCAD90/24,KYMETA,Corroborate,128,wifi,BCAD90000B54,V84
+184,vendor,Vendor prefix,C47905/24,UNIVIEW,Corroborate,213,wifi,C47905000BA9,V169
+185,vendor,Vendor prefix,C4DBAD/24,RING,Corroborate,198,wifi,C4DBAD000B9A,V154
+186,vendor,Vendor prefix,C819D8/24,BLINK,Corroborate,169,wifi,C819D8000B7D,V125
+187,vendor,Vendor prefix,C8A162/24,DJI,Corroborate,226,wifi,C8A162000BB6,V182
+188,vendor,Vendor prefix,CC3BFB/24,RING,Corroborate,199,wifi,CC3BFB000B9B,V155
+189,vendor,Vendor prefix,CC47BD/24,RHOMBUS,Corroborate,186,wifi,CC47BD000B8E,V142
+190,vendor,Vendor prefix,CC934A/24,SIERRA WIRELES,Corroborate,129,wifi,CC934A000B55,V85
+191,vendor,Vendor prefix,D03F27/24,WYZE,Corroborate,219,wifi,D03F27000BAF,V175
+192,vendor,Vendor prefix,D0C193/24,SKYBELL,Corroborate,202,wifi,D0C193000B9E,V158
+193,vendor,Vendor prefix,D413F8/24,PEPLINK,Corroborate,243,wifi,D413F8000BC7,V199
+194,vendor,Vendor prefix,D42DC5/24,I-PRO,Corroborate,178,wifi,D42DC5000B86,V134
+195,vendor,Vendor prefix,E08614/24,INSEEGO,Corroborate,237,wifi,E08614000BC1,V193
+196,vendor,Vendor prefix,E0A700/24,VERKADA,Corroborate,130,wifi,E0A700000B56,V86
+197,vendor,Vendor prefix,E0DADC/24,JVC KENWOOD,Corroborate,131,wifi,E0DADC000B57,V87
+198,vendor,Vendor prefix,E41E0AB/28,SAFETY VISION,Corroborate,132,wifi,E41E0AB00B58,V88
+199,vendor,Vendor prefix,E43022/24,HANWHA,Corroborate,176,wifi,E43022000B84,V132
+200,vendor,Vendor prefix,E47A2C/24,DJI,Corroborate,133,wifi,E47A2C000B59,V89
+201,vendor,Vendor prefix,E4E66C/24,TIANDY,Corroborate,208,wifi,E4E66C000BA4,V164
+202,vendor,Vendor prefix,E82725/24,AXIS,Corroborate,164,wifi,E82725000B78,V120
+203,vendor,Vendor prefix,EC5BCDE/28,AUTEL,Corroborate,222,wifi,EC5BCDE00BB2,V178
+204,vendor,Vendor prefix,EC71DB/24,REOLINK,Corroborate,185,wifi,EC71DB000B8D,V141
+205,vendor,Vendor prefix,EC72F7/24,DJI,Corroborate,227,wifi,EC72F7000BB7,V183
+206,vendor,Vendor prefix,F074C1/24,BLINK,Corroborate,170,wifi,F074C1000B7E,V126
+207,vendor,Vendor prefix,F0C88B/24,WYZE,Corroborate,220,wifi,F0C88B000BB0,V176
+208,vendor,Vendor prefix,F469D57/28,ROSCO VISION,Corroborate,134,wifi,F469D5700B5A,V90
+209,vendor,Vendor prefix,FC9C98/24,ARLO,Corroborate,160,wifi,FC9C98000B74,V116
+210,ble,BLE advertisement,name starts Flipper,FLIPPER,Alert,18,ble,C20000002013,Flipper
+211,ble,BLE advertisement,name starts Meshtastic,MESHTASTIC,Corroborate,19,ble,C20000002014,Meshtastic
+212,ble,BLE advertisement,name starts WardriveESP,WARDRIVE RIG,Corroborate,20,ble,C20000002015,WardriveESP
+213,ble,BLE advertisement,company 0x0E29,FLIPPER,Alert,289,ble,C20000002122,MAKER 0E29
+214,ble,BLE advertisement,service 0x3080,FLIPPER,Alert,290,ble,C20000002123,FLIPPER 3080
+215,ble,BLE advertisement,service 0x3081,FLIPPER,Alert,21,ble,C20000002016,FLIPPER 3081
+216,ble,BLE advertisement,service 0x3082,FLIPPER,Alert,1,ble,C20000002002,FLIPPER
+217,ble,BLE advertisement,service 0x3083,FLIPPER,Alert,22,ble,C20000002017,FLIPPER 3083
+218,ble,BLE advertisement,name starts BodyWorn,BODY CAM,Warn,23,ble,C20000002018,BodyWorn
+219,ble,BLE advertisement,name starts Flock,FLOCK NAME,Alert,16,ble,C20000002011,Flock
+220,ble,BLE advertisement,name starts Penguin,FLOCK BATTERY,Warn,281,ble,C2000000211A,Penguin-1234567890
+221,ble,BLE advertisement,name starts FS Ext Batte,FLOCK BATTERY,Alert,282,ble,C2000000211B,FS Ext Battery
+222,ble,BLE advertisement,company 0x09C8,FLOCK BATTERY,Warn,283,ble,C2000000211C,PACK 09C8
+223,ble,BLE advertisement,name is a dated serial,FLOCK BATTERY,Corroborate,284,ble,C2000000211D,5061700001
+224,ble,BLE advertisement,name starts Pigvision,FLOCK NAME,Warn,308,ble,C20000002135,Pigvision
+225,ble,BLE advertisement,company 0x004C + maker bytes recon::bleFindMy(recon::FindMy::AirTag),AIRTAG,Corroborate; HIGH after 10 min,285,ble,C2000000211E,TAG
+226,ble,BLE advertisement,company 0x004C + maker bytes recon::bleFindMy(recon::FindMy::Accessory),FIND MY TAG,Corroborate; HIGH after 10 min,286,ble,C2000000211F,ITEM
+227,ble,BLE advertisement,company 0x004C + maker bytes recon::bleFindMy(recon::FindMy::AirPods),AIRPODS,Corroborate; HIGH after 10 min,287,ble,C20000002120,EARS
+228,ble,BLE advertisement,company 0x004C + maker bytes recon::bleFindMy(recon::FindMy::AppleDevice),APPLE DEVICE,Corroborate,288,ble,C20000002121,PHONE
+229,ble,BLE advertisement,company 0x004C + maker bytes 0x1219,FIND MY TAG,Corroborate; HIGH after 10 min,2,ble,C20000002003,FIND MY
+230,ble,BLE advertisement,service 0xFEED,TILE,Corroborate; HIGH after 10 min,3,ble,C20000002004,TILE A
+231,ble,BLE advertisement,service 0xFEEC,TILE,Corroborate; HIGH after 10 min,4,ble,C20000002005,TILE B
+232,ble,BLE advertisement,service 0xFD84,TILE,Corroborate; HIGH after 10 min,5,ble,C20000002006,TILE C
+233,ble,BLE advertisement,service 0xFD5A,SMARTTAG,Corroborate; HIGH after 10 min,6,ble,C20000002007,SMARTTAG
+234,ble,BLE advertisement,service 0xFCB2,TRACKER,Corroborate; HIGH after 10 min,24,ble,C20000002019,TRACKER FCB2
+235,ble,BLE advertisement,service 0xFE33,TRACKER,Corroborate; HIGH after 10 min,25,ble,C2000000201A,TRACKER FE33
+236,ble,BLE advertisement,service 0xFE65,TRACKER,Corroborate; HIGH after 10 min,26,ble,C2000000201B,TRACKER FE65
+237,ble,BLE advertisement,company 0x08C3,TRACKER,Corroborate; HIGH after 10 min,27,ble,C2000000201C,TRACKER 08C3
+238,ble,BLE advertisement,service 0xFEAA + maker bytes recon::bleDataBegins(0x40),FIND HUB TAG,Corroborate; HIGH after 10 min,279,ble,C20000002118,HUB 40
+239,ble,BLE advertisement,service 0xFEAA + maker bytes recon::bleDataBegins(0x41),FIND HUB TAG,Corroborate; HIGH after 10 min,280,ble,C20000002119,HUB 41
+240,ble,BLE advertisement,service 0xFFFA,DRONE ID,Alert,28,ble,C2000000201D,DRONE FFFA
+241,ble,BLE advertisement,service 0xFC81,AXON GEAR,Alert,9,ble,C2000000200A,AXON A
+242,ble,BLE advertisement,service 0xFE6B,AXON GEAR,Alert,10,ble,C2000000200B,AXON B
+243,ble,BLE advertisement,service 0xFE6C,AXON GEAR,Alert,11,ble,C2000000200C,AXON C
+244,ble,BLE advertisement,company 0x034D,AXON GEAR,Alert,12,ble,C2000000200D,AXON M
+245,ble,BLE advertisement,name starts Axon Device,AXON GEAR,Alert,13,ble,C2000000200E,Axon Device
+246,ble,BLE advertisement,company 0x0D53 + service 0xFD5F,CAM GLASSES,Alert,291,ble,C20000002124,GLASSES AB
+247,ble,BLE advertisement,name starts Ray-Ban,CAM GLASSES,Warn,292,ble,C20000002125,Ray-Ban
+248,ble,BLE advertisement,name starts Oakley,CAM GLASSES,Warn,293,ble,C20000002126,Oakley
+249,ble,BLE advertisement,service 0xFD5F,CAM GLASSES,Corroborate,29,ble,C2000000201E,GLASSES FD5F
+250,ble,BLE advertisement,company 0x0D53,SMART GLASSES,Corroborate,30,ble,C2000000201F,GLASSES 0D53
+251,ble,BLE advertisement,company 0x10F9,SMART GLASSES,Corroborate,294,ble,C20000002127,GLASSES 10F9
+252,ble,BLE advertisement,company 0x03C2,SMART GLASSES,Warn,31,ble,C20000002020,GLASSES 03C2
+253,ble,BLE advertisement,company 0x060C,SMART GLASSES,Warn,32,ble,C20000002021,GLASSES 060C
+254,ble,BLE advertisement,service 0xFE45,SMART GLASSES,Warn,33,ble,C20000002022,GLASSES FE45
+255,ble,BLE advertisement,company 0x02F2,ACTION CAM,Alert,258,ble,C20000002103,GOPRO 02F2
+256,ble,BLE advertisement,service 0xFEA6,ACTION CAM,Alert,259,ble,C20000002104,GOPRO FEA6
+257,ble,BLE advertisement,service 0xFEA5,ACTION CAM,Alert,260,ble,C20000002105,GOPRO FEA5
+258,ble,BLE advertisement,company 0x10D7,ACTION CAM,Alert,261,ble,C20000002106,INSTA 10D7
+259,ble,BLE advertisement,service 0xFC2D,ACTION CAM,Alert,295,ble,C20000002128,INSTA FC2D
+260,ble,BLE advertisement,service 0xFC2E,ACTION CAM,Alert,296,ble,C20000002129,INSTA FC2E
+261,ble,BLE advertisement,service 0xFC2F,ACTION CAM,Alert,297,ble,C2000000212A,INSTA FC2F
+262,ble,BLE advertisement,service 0xFC30,ACTION CAM,Alert,298,ble,C2000000212B,INSTA FC30
+263,ble,BLE advertisement,company 0x1A2B,ACTION CAM,Corroborate,262,ble,C20000002107,INSTA 1A2B
+264,ble,BLE advertisement,name starts LVS-,ADULT TOY,Alert,263,ble,C20000002108,LVS-
+265,ble,BLE advertisement,name starts LOVE-,ADULT TOY,Alert,264,ble,C20000002109,LOVE-
+266,ble,BLE advertisement,company 0x026C + maker bytes 0xFF21,ADULT TOY,Alert,265,ble,C2000000210A,TOY 026C
+267,ble,BLE advertisement,name starts SF  + company 0x005D,ADULT TOY,Alert,266,ble,C2000000210B,SF 
+268,ble,BLE advertisement,company 0x05A5,ADULT TOY,Alert,267,ble,C2000000210C,TOY 05A5
+269,ble,BLE advertisement,company 0x0285,ADULT TOY,Alert,268,ble,C2000000210D,TOY 0285
+270,ble,BLE advertisement,company 0x0B51,ADULT TOY,Alert,269,ble,C2000000210E,TOY 0B51
+271,ble,BLE advertisement,name starts OhMiBod,ADULT TOY,Alert,270,ble,C2000000210F,OhMiBod
+272,ble,BLE advertisement,name starts The Handy,ADULT TOY,Alert,271,ble,C20000002110,The Handy
+273,ble,BLE advertisement,name starts OHD_hw,ADULT TOY,Alert,272,ble,C20000002111,OHD_hw
+274,ble,BLE advertisement,name starts HISMITH,ADULT TOY,Alert,273,ble,C20000002112,HISMITH
+275,ble,BLE advertisement,name starts KEON,ADULT TOY,Alert,274,ble,C20000002113,KEON
+276,ble,BLE advertisement,name starts Onyx2,ADULT TOY,Alert,275,ble,C20000002114,Onyx2
+277,ble,BLE advertisement,company 0x4D48,BLE SERIAL,Corroborate,277,ble,C20000002116,SER 4D48
+278,ble,BLE advertisement,name starts HMSoft,BLE SERIAL,Corroborate,278,ble,C20000002117,HMSoft
+279,ble,BLE advertisement,company 0x04EC,RADIO,Warn,299,ble,C2000000212C,RADIO 04EC
+280,ble,BLE advertisement,service 0xFD8E,RADIO,Warn,300,ble,C2000000212D,RADIO FD8E
+281,ble,BLE advertisement,service 0xFE04,RADIO,Warn,301,ble,C2000000212E,RADIO FE04
+282,ble,BLE advertisement,company 0x08AA,DJI GEAR,Warn,302,ble,C2000000212F,DRONE 08AA
+283,ble,BLE advertisement,service 0xFD3A,CAMERA,Corroborate,303,ble,C20000002130,CAMERA FD3A
+284,ble,BLE advertisement,service 0xFD3B,CAMERA,Corroborate,304,ble,C20000002131,CAMERA FD3B
+285,ble,BLE advertisement,service 0xFC2C,CAMERA,Corroborate,305,ble,C20000002132,CAMERA FC2C
+286,ble,BLE advertisement,company 0x0D5B,CAMERA,Corroborate,306,ble,C20000002133,CAMERA 0D5B
+287,ble,BLE advertisement,company 0x0FB2,RECORDER,Warn,307,ble,C20000002134,REC 0FB2
+288,ble,BLE advertisement,service 0x3100,GUNSHOT SENSOR,Corroborate,34,ble,C20000002023,SENSOR 3100
+289,ble,BLE advertisement,service 0x3200,GUNSHOT SENSOR,Corroborate,35,ble,C20000002024,SENSOR 3200
+290,ble,BLE advertisement,service 0x3300,GUNSHOT SENSOR,Corroborate,36,ble,C20000002025,SENSOR 3300
+291,ble,BLE advertisement,service 0x3400,GUNSHOT SENSOR,Corroborate,37,ble,C20000002026,SENSOR 3400
+292,ble,BLE advertisement,service 0x3500,GUNSHOT SENSOR,Corroborate,38,ble,C20000002027,SENSOR 3500
+293,wifi,Wi-Fi name,SSID / requested SSID starts BlackVue,DASH CAM,Alert,246,wifi,025A4E000B00,BlackVue
+294,wifi,Wi-Fi name,SSID / requested SSID starts VIOFO,DASH CAM,Alert,247,wifi,025A4E000B01,VIOFO
+295,wifi,Wi-Fi name,SSID / requested SSID starts 70mai,DASH CAM,Alert,248,wifi,025A4E000B02,70mai
+296,wifi,Wi-Fi name,SSID / requested SSID starts Nextbase,DASH CAM,Alert,249,wifi,025A4E000B03,Nextbase
+297,wifi,Wi-Fi name,SSID / requested SSID starts Thinkware,DASH CAM,Alert,250,wifi,025A4E000B04,Thinkware
+298,wifi,Wi-Fi name,SSID / requested SSID starts DDPAI,DASH CAM,Alert,251,wifi,025A4E000B05,DDPAI
+299,wifi,Wi-Fi name,SSID / requested SSID starts Vantrue,DASH CAM,Alert,252,wifi,025A4E000B06,Vantrue
+300,wifi,Wi-Fi name,SSID / requested SSID starts Rexing,DASH CAM,Alert,253,wifi,025A4E000B07,Rexing
+301,wifi,Wi-Fi name,SSID / requested SSID starts ROVE_,DASH CAM,Alert,254,wifi,025A4E000B08,ROVE_
+302,wifi,Wi-Fi name,SSID / requested SSID starts CarDV,DASH CAM,Alert,255,wifi,025A4E000B09,CarDV
+303,wifi,Wi-Fi name,SSID / requested SSID starts DashCam,DASH CAM,Alert,256,wifi,025A4E000B0A,DashCam
+304,wifi,Wi-Fi name,SSID / requested SSID starts GoPro,ACTION CAM,Alert,257,wifi,025A4E000B0B,GoPro

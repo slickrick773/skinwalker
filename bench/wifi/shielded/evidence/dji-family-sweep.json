@@ -1,0 +1,68 @@
+{
+  "expected": 9,
+  "witness_ordinals": [
+    51,
+    53,
+    58,
+    60,
+    67,
+    68,
+    77,
+    78,
+    89
+  ],
+  "lookout_ordinals": [
+    51,
+    78
+  ],
+  "classified_as_expected": [
+    51,
+    78
+  ],
+  "receiver_passes": 4,
+  "receipt_acknowledged": true,
+  "channels_scanned_per_pass": [
+    38,
+    38,
+    38,
+    38
+  ],
+  "visited_channel_one_each_pass": true,
+  "witness_beacons": {
+    "51": 15,
+    "53": 14,
+    "58": 15,
+    "60": 13,
+    "67": 13,
+    "68": 11,
+    "77": 13,
+    "78": 12,
+    "89": 14
+  },
+  "lookout_sightings": {
+    "51": 1,
+    "53": 0,
+    "58": 0,
+    "60": 0,
+    "67": 0,
+    "68": 0,
+    "77": 0,
+    "78": 1,
+    "89": 0
+  },
+  "actor_run": 3789354835,
+  "timing_records": [
+    "EMU,profile=95,timing=1,duration_ms=30000"
+  ],
+  "bench": {
+    "capture_prepared_utc": "2026-11-21T00:06:01.097991+00:00",
+    "image_sha256": {
+      "lookout": "9267cc6f2b89c6ad398aab2218e1d37eeef596fe30e7f251525a3e9632502800",
+      "xiao": "cec813d3a0ab0c2ef3ab5d496eacd67e0ad7c0dcb1dcc84022a1e701c1b8cac0",
+      "skinwalker": "12a27bd7470b657b8542c1e3bd7dca8180ffad1dde9cad4212b6e943d808f533"
+    },
+    "platformio": "PlatformIO Core, version 6.2.0",
+    "receiver_base": "2b07f1fb639dd7ed27f1c40171c7e810e2ef3b3a",
+    "kit_base": "c9084920189d86da7a28682cce97263f44495e99"
+  }
+}

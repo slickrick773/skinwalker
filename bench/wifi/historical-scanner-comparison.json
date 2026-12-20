@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "overlapping-6-9-v1",
+    "configuration": "normal",
+    "channels": {
+      "6": {
+        "scanner_returned": 497843
+      },
+      "9": {
+        "scanner_returned": 823155
+      }
+    }
+  },
+  {
+    "scenario": "overlapping-6-9-v1",
+    "configuration": "candidate",
+    "channels": {
+      "6": {
+        "scanner_returned": 884567
+      },
+      "9": {
+        "scanner_returned": 1036269
+      }
+    }
+  },
+  {
+    "scenario": "overlapping-6-9-v1",
+    "configuration": "candidate",
+    "channels": {
+      "6": {
+        "scanner_returned": 761710
+      },
+      "9": {
+        "scanner_returned": 982911
+      }
+    }
+  },
+  {
+    "scenario": "overlapping-6-9-v1",
+    "configuration": "normal",
+    "channels": {
+      "6": {
+        "scanner_returned": 566663
+      },
+      "9": {
+        "scanner_returned": 631775
+      }
+    }
+  }
+]

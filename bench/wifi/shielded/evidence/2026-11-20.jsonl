@@ -1,0 +1,91 @@
+{"index": 0, "label": "WATCHGUARD VID", "prefix": "001D96/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 1, "label": "DIGITAL ALLY", "prefix": "0023BD/24", "attempt": 1, "beacons": 10, "receiver": [1, true], "passed": true}
+{"index": 2, "label": "DIGITAL BARR", "prefix": "002439/24", "attempt": 1, "beacons": 10, "receiver": [1, true], "passed": true}
+{"index": 3, "label": "AXON", "prefix": "0025DF/24", "attempt": 1, "beacons": 6, "receiver": [1, true], "passed": true}
+{"index": 4, "label": "CRADLEPOINT", "prefix": "003044/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 5, "label": "REDFLEX", "prefix": "00307E/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 6, "label": "CRADLEPOINT", "prefix": "00E01C/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 7, "label": "FEDERAL SIGNAL", "prefix": "083C030/28", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 8, "label": "STALKER RADAR", "prefix": "1C8259D/28", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 9, "label": "SAMSARA", "prefix": "28EA5B/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 10, "label": "L3 MOBILEVIS", "prefix": "3873EA0/28", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 11, "label": "ZEPCAM", "prefix": "48468D/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 12, "label": "KUSTOM SIGNALS", "prefix": "58E876C/28", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 13, "label": "DECATUR ELEC", "prefix": "6C1811/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 14, "label": "ELSAG", "prefix": "70B3D51C5/36", "attempt": 1, "beacons": 10, "receiver": [1, true], "passed": true}
+{"index": 15, "label": "PERCEPTICS", "prefix": "70B3D588A/36", "attempt": 1, "beacons": 10, "receiver": [1, true], "passed": true}
+{"index": 16, "label": "PRO-VISION", "prefix": "9C83BF/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 17, "label": "FLOCK SAFETY", "prefix": "B41E52/24", "attempt": 1, "beacons": 10, "receiver": [1, true], "passed": true}
+{"index": 18, "label": "SAMSARA", "prefix": "C0D391E/28", "attempt": 1, "beacons": 6, "receiver": [1, true], "passed": true}
+{"index": 19, "label": "SHOTSPOTTER", "prefix": "D411D6/24", "attempt": 1, "beacons": 6, "receiver": [1, true], "passed": true}
+{"index": 20, "label": "VIEVU", "prefix": "FC019E/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 21, "label": "SAMSARA", "prefix": "FCDB21/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 22, "label": "HARRIS", "prefix": "0000C3/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 23, "label": "JENOPTIK", "prefix": "00044C/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 24, "label": "MOTOROLA SOL", "prefix": "00047D/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 25, "label": "HARRIS", "prefix": "0006EC/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 26, "label": "EADS TELECOM", "prefix": "000A3E/24", "attempt": 1, "beacons": 10, "receiver": [1, true], "passed": true}
+{"index": 27, "label": "GENETEC", "prefix": "000AB1/24", "attempt": 1, "beacons": 10, "receiver": [1, true], "passed": true}
+{"index": 28, "label": "KENWOOD", "prefix": "000D4F/24", "attempt": 1, "beacons": 6, "receiver": [1, true], "passed": true}
+{"index": 29, "label": "TAIT", "prefix": "000DCA/24", "attempt": 1, "beacons": 6, "receiver": [1, true], "passed": true}
+{"index": 30, "label": "TEAM SIMOCO", "prefix": "000E06/24", "attempt": 1, "beacons": 6, "receiver": [1, true], "passed": true}
+{"index": 31, "label": "CODAN", "prefix": "0012E0/24", "attempt": 1, "beacons": 6, "receiver": [1, true], "passed": true}
+{"index": 32, "label": "CODAN RADIO", "prefix": "001491/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 33, "label": "SELEX COMMS", "prefix": "001728/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 34, "label": "NEOLOGY", "prefix": "00173D/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 35, "label": "HARRIS", "prefix": "0017F3/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 36, "label": "MOTOROLA SOL", "prefix": "001885/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 37, "label": "SIMOCO", "prefix": "001A08/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 38, "label": "SEPURA", "prefix": "001E96/24", "attempt": 1, "beacons": 6, "receiver": [1, true], "passed": true}
+{"index": 39, "label": "MOTOROLA SOL", "prefix": "001F92/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 40, "label": "HAVIS", "prefix": "001F9C/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 41, "label": "SAFETY VISION", "prefix": "0022AF/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 42, "label": "AIRBUS D&S", "prefix": "0023B9/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 43, "label": "IN MOTION TECH", "prefix": "0024E6/24", "attempt": 1, "beacons": 4, "receiver": [1, true], "passed": true}
+{"index": 44, "label": "THALES", "prefix": "0026B3/24", "attempt": 1, "beacons": 6, "receiver": [1, true], "passed": true}
+{"index": 45, "label": "ELSAG DATAMAT", "prefix": "0040DE/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 46, "label": "GENETEC", "prefix": "0050C2BE7/36", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 47, "label": "ICOM", "prefix": "0090C7/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 48, "label": "SIERRA WIRELES", "prefix": "00A0D5/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 49, "label": "GENETEC", "prefix": "00BF15/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 50, "label": "KAPSCH", "prefix": "00E06A/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 51, "label": "DJI", "prefix": "04A85A/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 52, "label": "EKIN", "prefix": "04C3E69/28", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 53, "label": "DJI", "prefix": "0C9AE6/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 54, "label": "GENETEC", "prefix": "0CBF15/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 55, "label": "MOTOROLA SOL", "prefix": "10746F/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 56, "label": "SIERRA WIRELES", "prefix": "28A331/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 57, "label": "LYTX", "prefix": "2C4205/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 58, "label": "DJI", "prefix": "34D262/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 59, "label": "SKYDIO", "prefix": "381D14/24", "attempt": 1, "beacons": 5, "receiver": [1, true], "passed": true}
+{"index": 60, "label": "DJI", "prefix": "481CB9/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 61, "label": "JENOPTIK", "prefix": "48E3C3/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 62, "label": "MOTOROLA SOL", "prefix": "4CCC34/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 63, "label": "SIERRA WIRELES", "prefix": "50139D/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 64, "label": "LYTX", "prefix": "50DF95/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 65, "label": "VERTEX STD LMR", "prefix": "5894CF/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 66, "label": "LYTX", "prefix": "58A748/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 67, "label": "DJI", "prefix": "58B858/24", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 68, "label": "DJI", "prefix": "60601F/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 69, "label": "HYTERA", "prefix": "6469BC/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 70, "label": "SIERRA WIRELES", "prefix": "64CE6E/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 71, "label": "GAMBER-JOHNSON", "prefix": "68DA73B/28", "attempt": 1, "beacons": 8, "receiver": [1, true], "passed": true}
+{"index": 72, "label": "AVIGILON ALTA", "prefix": "701AD5/24", "attempt": 1, "beacons": 10, "receiver": [1, true], "passed": true}
+{"index": 73, "label": "SELEX ES", "prefix": "70B3D5521/36", "attempt": 1, "beacons": 10, "receiver": [1, true], "passed": true}
+{"index": 74, "label": "SELEX ES", "prefix": "70B3D5F5E/36", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 75, "label": "LYTX", "prefix": "70E46E/24", "attempt": 1, "beacons": 6, "receiver": [1, true], "passed": true}
+{"index": 76, "label": "SIERRA WIRELES", "prefix": "84DB2F/24", "attempt": 1, "beacons": 6, "receiver": [1, true], "passed": true}
+{"index": 77, "label": "DJI", "prefix": "882985/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 78, "label": "DJI", "prefix": "8C5823/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 79, "label": "UBICQUIA", "prefix": "947BBE/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 80, "label": "HYTERA", "prefix": "9C066E/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 81, "label": "MOTOROLA SOL", "prefix": "9C862B/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 82, "label": "GENETEC", "prefix": "A414F2/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 83, "label": "MOTOROLA SOL", "prefix": "B8E28C/24", "attempt": 1, "beacons": 7, "receiver": [1, true], "passed": true}
+{"index": 84, "label": "KYMETA", "prefix": "BCAD90/24", "attempt": 1, "beacons": 9, "receiver": [1, true], "passed": true}
+{"index": 85, "label": "SIERRA WIRELES", "prefix": "CC934A/24", "attempt": 1, "beacons": 10, "receiver": [1, true], "passed": true}
+{"index": 86, "label": "VERKADA", "prefix": "E0A700/24", "attempt": 1, "beacons": 10, "receiver": [1, true], "passed": true}
+{"index": 87, "label": "JVC KENWOOD", "prefix": "E0DADC/24", "attempt": 1, "beacons": 10, "receiver": [1, true], "passed": true}
+{"index": 88, "label": "SAFETY VISION", "prefix": "E41E0AB/28", "attempt": 1, "beacons": 6, "receiver": [1, true], "passed": true}
+{"index": 89, "label": "DJI", "prefix": "E47A2C/24", "attempt": 1, "beacons": 6, "receiver": [1, true], "passed": true}
+{"index": 90, "label": "ROSCO VISION", "prefix": "F469D57/28", "attempt": 1, "beacons": 6, "receiver": [1, true], "passed": true}

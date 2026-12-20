@@ -1,0 +1,85 @@
+diff --git a/firmware/ws_c5_35/src/bench_rules_readout.h b/firmware/ws_c5_35/src/bench_rules_readout.h
+new file mode 100644
+index 0000000..731c951
+--- /dev/null
++++ b/firmware/ws_c5_35/src/bench_rules_readout.h
+@@ -0,0 +1,42 @@
++// Bench only, never the product: Skinwalker's unattended rule bench (bench/rules there).
++// After each published pass, one line for every row heard in that pass that the bench's
++// handheld could have sent, or that matched the watchlist: the address, how often it has
++// been seen, the matched entry's tier (-1: none; 0 alert, 1 corroborate, 2 warn), whether
++// the row is an alert, and the entry's label. Counts and labels only.
++#pragma once
++#include <Arduino.h>
++#include <cstddef>
++#include <cstdint>
++
++namespace benchrules {
++// The handheld's Wi-Fi fixtures: networks named V and digits, the earlier named pads
++// (xx:xx:xx:B0:0A:xx), and the network-name pads (02:5A:4E:...).
++inline bool handheldNetwork(const char* name,const uint8_t* bssid) {
++    bool numbered=name[0]=='V' && name[1];
++    for(const char* c=name+1;numbered && *c;++c)numbered=*c>='0' && *c<='9';
++    return numbered || (bssid[3]==0xB0 && bssid[4]==0x0A) || (bssid[0]==0x02 && bssid[1]==0x5A && bssid[2]==0x4E);
++}
++// Its BLE fixtures: static random C2:00:00:00:2x:xx.
++inline bool handheldDevice(const uint8_t* a) {return a[0]==0xC2 && !a[1] && !a[2] && !a[3] && (a[4]&0xF0)==0x20;}
++
++template<class Table,class List> void networks(const Table* t,const List& list) {
++    if(!t)return;
++    for(std::size_t i=0;i<t->count;++i) {
++        const auto& r=t->rows[i];
++        if(r.lastSeconds || !(r.watch || handheldNetwork(r.name,r.bssid)))continue;
++        const uint8_t* b=r.bssid;
++        Serial.printf("LW,%02X%02X%02X%02X%02X%02X,%u,%u,%d,%d,%s\n",b[0],b[1],b[2],b[3],b[4],b[5],unsigned(r.channel),
++                      unsigned(r.timesSeen),r.watch?int(list.tier(r.watch)):-1,r.hit?1:0,list.label(r.watch));
++    }
++}
++template<class Table,class List> void devices(const Table* t,const List& list) {
++    if(!t)return;
++    for(std::size_t i=0;i<t->count;++i) {
++        const auto& r=t->rows[i];
++        if(r.lastSeconds || !(r.watch || handheldDevice(r.address)))continue;
++        const uint8_t* a=r.address;
++        Serial.printf("LB,%02X%02X%02X%02X%02X%02X,%u,%d,%d,%s\n",a[0],a[1],a[2],a[3],a[4],a[5],
++                      unsigned(r.timesSeen),r.watch?int(list.tier(r.watch)):-1,r.hit?1:0,list.label(r.watch));
++    }
++}
++}
+diff --git a/firmware/ws_c5_35/src/main.cpp b/firmware/ws_c5_35/src/main.cpp
+index d6468d1..6cbe023 100644
+--- a/firmware/ws_c5_35/src/main.cpp
++++ b/firmware/ws_c5_35/src/main.cpp
+@@ -111,6 +111,7 @@ static lookout::recon::Watchlist watchlist{watchEntries,watchShipped,bleWatchEnt
+ #else
+ static lookout::recon::Watchlist watchlist{lookout::watchdata::entries,watchShipped,lookout::bleWatchShippedEntries,bleShipped,lookout::nameWatchShippedEntries,lookout::nameWatchShipped};
+ #endif
++#include "bench_rules_readout.h"
+ static volatile uint32_t worstLoopUs=0;          // The UI loop's slowest pass since the last SCAN line.
+ #ifndef LOOKOUT_WIFI_SCAN_ACTIVE
+ #define LOOKOUT_WIFI_SCAN_ACTIVE 1
+@@ -478,6 +479,7 @@ static void wifiAfterPass(void*,const c5::WifiPassReport& r) {
+     if(r.quarantined || r.recovered || r.framesTurnedAway || r.pass%10==1)
+         Serial.printf("RECON,listener_gate,admitted=%lu,turned_away=%lu,quarantined=%d,recovered=%d,quarantines=%lu\n",static_cast<unsigned long>(r.framesAdmitted),
+                       static_cast<unsigned long>(r.framesTurnedAway),r.quarantined,r.recovered,static_cast<unsigned long>(c5::WifiScan::quarantines()));
++    if(r.published){const auto lease=trackerAt->store().acquire();benchrules::networks(lease.operator->(),watchlist);}
+     printTiming("wifi_frames",r.listener);
+     const uint32_t slow=worstLoopUs;worstLoopUs=0;
+     size_t listed=0;if(const auto lease=trackerAt->store().acquire())listed=lease->count;
+@@ -734,6 +736,7 @@ static void bleAfterPass(void*,const c5::BlePassReport& r) {
+ #endif
+     }
+ #endif
++    if(r.published){const auto lease=deviceTrackerAt->store().acquire();benchrules::devices(lease.operator->(),watchlist);}
+     printTiming("ble_reports",r.reports);
+     size_t listed=0;if(const auto lease=deviceTrackerAt->store().acquire())listed=lease->count;
+     Serial.printf("BLE,pass=%lu,heard=%u,random=%u,named=%u,over=%lu,published=%d,listed=%u,found=%lu,replaced=%lu,lost=%lu,matched=%lu,alerted=%lu,"
+@@ -3063,7 +3066,7 @@ static void step() {
+ #ifdef LOOKOUT_BATTERY_DELIVERY_BENCH
+     const bool want=true;
+ #else
+-    const bool want=theScreen().settings().nodes();
++    const bool want=true;   // Bench: Nodes on, so the scan stays on the report channel, channel 1.
+ #endif
+     active=!theScreen().settings().listenOnly();
+     if(applied!=(want?1:0)) {

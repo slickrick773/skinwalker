@@ -1,0 +1,38 @@
+{
+  "expected": 9,
+  "witness_ordinals": [
+    51,
+    53,
+    58,
+    60,
+    67,
+    68,
+    77,
+    78,
+    89
+  ],
+  "lookout_ordinals": [
+    51,
+    53,
+    58,
+    60,
+    67,
+    68,
+    77,
+    78,
+    89
+  ],
+  "classified_as_expected": [
+    51,
+    53,
+    58,
+    60,
+    67,
+    68,
+    77,
+    78,
+    89
+  ],
+  "receiver_passes": 26,
+  "receipt_acknowledged": true
+}

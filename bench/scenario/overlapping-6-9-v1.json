@@ -1,0 +1,154 @@
+{
+ "scenario": "overlapping-6-9",
+ "version": 1,
+ "summary": "Two XIAO nodes, started together from the handheld's Nodes page. The channel 6 node sends a background load and twenty two-second target appearances; the channel 9 node sends the same twenty appearances at the same times. Both stop on their own after 120 s.",
+ "duration_ms": 120000,
+ "actors": {
+  "handheld": "Skinwalker handheld, Nodes page open, both nodes idle on their channels (6/9 RUN shows START). Started over USB with NODES,START.",
+  "node_6": "XIAO ESP32-C5, env node of bench/wifi, given channel 6 by the handheld.",
+  "node_9": "XIAO ESP32-C5, env node of bench/wifi, given channel 9 by the handheld."
+ },
+ "channels": {
+  "6": {
+   "control": {
+    "ssid": "BENCH LOAD CTRL",
+    "bssid": "02:00:00:50:00:6C",
+    "note": "An ordinary access point, on for the whole run."
+   },
+   "background": {
+    "ssid": "BENCH LOAD 00 to BENCH LOAD 39",
+    "bssid": "02:00:00:40:00:00 to 02:00:00:40:00:27",
+    "count": 40,
+    "frame_every_us": 2500,
+    "note": "40 beacons in rotation, one frame every 2.5 ms."
+   },
+   "target": {
+    "ssid": "BENCH LOAD <ordinal, two digits>",
+    "bssid": "02:00:00:41:00:<ordinal>",
+    "frame_every_ms": 100,
+    "note": "Same name as the background beacon of that number; told apart by the address."
+   }
+  },
+  "9": {
+   "control": {
+    "ssid": "BENCH SECOND CTRL",
+    "bssid": "02:00:00:51:00:6C",
+    "note": "An ordinary access point, on for the whole run."
+   },
+   "background": null,
+   "target": {
+    "ssid": "BENCH LOAD <ordinal, two digits>",
+    "bssid": "02:00:00:42:00:<ordinal>",
+    "frame_every_ms": 120
+   }
+  }
+ },
+ "appearance_rule": "Appearance n (0 to 19) starts (1597 n + 1381) mod 3500 ms into the n-th 6-second slot and lasts 2000 ms, on both channels.",
+ "appearances": [
+  {
+   "ordinal": 0,
+   "start_ms": 1381,
+   "end_ms": 3381
+  },
+  {
+   "ordinal": 1,
+   "start_ms": 8978,
+   "end_ms": 10978
+  },
+  {
+   "ordinal": 2,
+   "start_ms": 13075,
+   "end_ms": 15075
+  },
+  {
+   "ordinal": 3,
+   "start_ms": 20672,
+   "end_ms": 22672
+  },
+  {
+   "ordinal": 4,
+   "start_ms": 24769,
+   "end_ms": 26769
+  },
+  {
+   "ordinal": 5,
+   "start_ms": 32366,
+   "end_ms": 34366
+  },
+  {
+   "ordinal": 6,
+   "start_ms": 36463,
+   "end_ms": 38463
+  },
+  {
+   "ordinal": 7,
+   "start_ms": 44060,
+   "end_ms": 46060
+  },
+  {
+   "ordinal": 8,
+   "start_ms": 48157,
+   "end_ms": 50157
+  },
+  {
+   "ordinal": 9,
+   "start_ms": 55754,
+   "end_ms": 57754
+  },
+  {
+   "ordinal": 10,
+   "start_ms": 63351,
+   "end_ms": 65351
+  },
+  {
+   "ordinal": 11,
+   "start_ms": 67448,
+   "end_ms": 69448
+  },
+  {
+   "ordinal": 12,
+   "start_ms": 75045,
+   "end_ms": 77045
+  },
+  {
+   "ordinal": 13,
+   "start_ms": 79142,
+   "end_ms": 81142
+  },
+  {
+   "ordinal": 14,
+   "start_ms": 86739,
+   "end_ms": 88739
+  },
+  {
+   "ordinal": 15,
+   "start_ms": 90836,
+   "end_ms": 92836
+  },
+  {
+   "ordinal": 16,
+   "start_ms": 98433,
+   "end_ms": 100433
+  },
+  {
+   "ordinal": 17,
+   "start_ms": 102530,
+   "end_ms": 104530
+  },
+  {
+   "ordinal": 18,
+   "start_ms": 110127,
+   "end_ms": 112127
+  },
+  {
+   "ordinal": 19,
+   "start_ms": 114224,
+   "end_ms": 116224
+  }
+ ],
+ "expected": {
+  "6": 20,
+  "9": 20
+ },
+ "expected_receiver": "Each appearance is one row on the receiver, keyed by its address. An appearance is heard once however many of its frames arrive."
+}

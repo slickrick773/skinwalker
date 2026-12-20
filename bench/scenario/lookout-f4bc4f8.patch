@@ -1,0 +1,53 @@
+diff --git a/firmware/ws_c5_35/src/bench_scenario_readout.h b/firmware/ws_c5_35/src/bench_scenario_readout.h
+new file mode 100644
+index 0000000..04acfae
+--- /dev/null
++++ b/firmware/ws_c5_35/src/bench_scenario_readout.h
+@@ -0,0 +1,27 @@
++// Bench only, never the product: Skinwalker's channel 6/9 scenario bench (bench/scenario there).
++// After each published Wi-Fi pass, one line for every listed row of that scenario's nodes:
++// the target appearances 02:00:00:41:00:xx (channel 6) and 02:00:00:42:00:xx (channel 9), and
++// the two control networks 02:00:00:50:00:6C and 02:00:00:51:00:6C. The pass, the address,
++// the channel, how often the row has been seen and the seconds since it was last heard.
++// The 40 load networks (02:00:00:40:00:xx) are left out. Counts only.
++#pragma once
++#include <Arduino.h>
++#include <cstddef>
++#include <cstdint>
++
++namespace benchscenario {
++inline bool scenarioNetwork(const uint8_t* b) {
++    if(b[0]!=0x02 || b[1] || b[2] || b[4])return false;
++    return ((b[3]==0x41 || b[3]==0x42) && b[5]<20) || ((b[3]==0x50 || b[3]==0x51) && b[5]==0x6C);
++}
++template<class Table> void networks(unsigned long pass,const Table* t) {
++    if(!t)return;
++    for(std::size_t i=0;i<t->count;++i) {
++        const auto& r=t->rows[i];
++        if(!scenarioNetwork(r.bssid))continue;
++        const uint8_t* b=r.bssid;
++        Serial.printf("LS,%lu,%02X%02X%02X%02X%02X%02X,%u,%u,%u\n",pass,b[0],b[1],b[2],b[3],b[4],b[5],
++                      unsigned(r.channel),unsigned(r.timesSeen),unsigned(r.lastSeconds));
++    }
++}
++}
+diff --git a/firmware/ws_c5_35/src/main.cpp b/firmware/ws_c5_35/src/main.cpp
+index 4fee6fd..7335f6a 100644
+--- a/firmware/ws_c5_35/src/main.cpp
++++ b/firmware/ws_c5_35/src/main.cpp
+@@ -99,6 +99,7 @@ static constexpr size_t bleShipped=lookout::bleWatchShipped;
+ static lookout::recon::BleWatchEntry bleWatchEntries[bleShipped+1]={};     // One spare, for the bench's test entry.
+ // The names are in src/name_watchlist.h, with where each comes from.
+ static lookout::recon::Watchlist watchlist{watchEntries,watchShipped,bleWatchEntries,bleShipped,lookout::nameWatchShippedEntries,lookout::nameWatchShipped};
++#include "bench_scenario_readout.h"
+ static volatile uint32_t worstLoopUs=0;          // The UI loop's slowest pass since the last SCAN line.
+ #ifndef LOOKOUT_WIFI_SCAN_ACTIVE
+ #define LOOKOUT_WIFI_SCAN_ACTIVE 1
+@@ -445,6 +446,7 @@ static void wifiAfterPass(void*,const c5::WifiPassReport& r) {
+     if(r.quarantined || r.recovered || r.framesTurnedAway || r.pass%10==1)
+         Serial.printf("RECON,listener_gate,admitted=%lu,turned_away=%lu,quarantined=%d,recovered=%d,quarantines=%lu\n",static_cast<unsigned long>(r.framesAdmitted),
+                       static_cast<unsigned long>(r.framesTurnedAway),r.quarantined,r.recovered,static_cast<unsigned long>(c5::WifiScan::quarantines()));
++    if(r.published){const auto lease=trackerAt->store().acquire();benchscenario::networks(static_cast<unsigned long>(r.pass),lease.operator->());}
+     printTiming("wifi_frames",r.listener);
+     const uint32_t slow=worstLoopUs;worstLoopUs=0;
+     size_t listed=0;if(const auto lease=trackerAt->store().acquire())listed=lease->count;

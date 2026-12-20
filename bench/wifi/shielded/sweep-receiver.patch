@@ -1,0 +1,19 @@
+--- a/firmware/ws_c5_35/src/main.cpp
++++ b/firmware/ws_c5_35/src/main.cpp
+@@ -218,6 +218,7 @@
+     printTiming("wifi_frames",r.listener);
+     const uint32_t slow=worstLoopUs;worstLoopUs=0;
+     size_t listed=0;if(const auto lease=trackerAt->store().acquire())listed=lease->count;
++    Serial.printf("SWEEP,%u,%u,%u\n",unsigned(r.pass),r.channelsScanned,unsigned(r.visitedOne));
+     if(r.published){
+         auto table=trackerAt->store().acquire();
+         if(table)for(unsigned n=0;n<table->count;++n){
+@@ -1179,7 +1180,7 @@
+ #ifdef LOOKOUT_BATTERY_DELIVERY_BENCH
+     const bool want=true;
+ #else
+-    const bool want=true;
++    const bool want=false;
+ #endif
+     active=!theScreen().settings().listenOnly();
+     if(applied!=(want?1:0)) {
