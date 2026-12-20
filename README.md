@@ -28,8 +28,8 @@ address blocks, invented devices behind them.
 
 ![Settings, the glossary, one entry](docs/releases/v0.1.0/sheet-2.png)
 
-Desk drawings of the firmware's own pages. The film: [skinwalker-0.1.0.mp4](docs/releases/v0.1.0/skinwalker-0.1.0.mp4) (42 s, no
-sound). Upright for a phone: [skinwalker-0.1.0-portrait.mp4](docs/releases/v0.1.0/skinwalker-0.1.0-portrait.mp4).
+Desk drawings of the firmware's own pages. The film: [watch it](https://slickrick773.github.io/skinwalker/film/skinwalker-0.1.0.mp4) (42 s, no
+sound). Upright for a phone: [watch it](https://slickrick773.github.io/skinwalker/film/skinwalker-0.1.0-portrait.mp4).
 
 - 318 signals. A few are controls that should not alert. Five tabs: Trackers, Hacker, Cameras, Field, Fleet.
 - Adult toys, as Lookout tells them. Behind the ADULT TOYS switch in SETTINGS, SIGNALS; off the pads until you turn it on. A

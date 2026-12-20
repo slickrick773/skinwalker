@@ -10,11 +10,9 @@ import * as K from './checks.mjs';
 
 const $ = id => document.getElementById(id);
 const pause = ms => new Promise(done => setTimeout(done, ms));
-let port = null, transport = null, loader = null, facts = null, busy = false, remembered = false;
+let port = null, transport = null, loader = null, facts = null, busy = false;
 let board = null;   // The board that was read: its address tail and what its table is laid out for.
 let missed = 0;   // Tries that found the board gone again: a board that keeps dropping off USB.
-// Whether a board was ever picked on this page: the browser then lets the page see it without the list.
-try { remembered = localStorage.getItem('skinwalker-flasher-picked') === '1'; } catch { /* storage is off: only this visit counts */ }
 
 function say(text) { $('status').textContent = text; }
 function show(id, text) { $(id).textContent = text; $(id).hidden = !text; }
@@ -72,14 +70,15 @@ const granted = async () => (await navigator.serial.getPorts()).filter(p => p.ge
 
 // Reach the chip, trying again for a while. A board that restarts over and over
 // is only on USB for a moment at a time: each time it is there, grab it and ask
-// the chip to stop in its loader. `first` is the port the user just picked, if
-// any; after that, any board this page was allowed to use before will do.
+// the chip to stop in its loader. `first` is the port the user just picked; only
+// that board is tried (checks.mjs, nextPort).
 async function catchChip(first, seconds = 30) {
   const until = Date.now() + seconds * 1000;
+  const others = (await granted()).filter(p => p !== first);
   let candidate = first, problem = Error('no board appeared');
   missed = 0;
   while (Date.now() < until) {
-    if (!candidate) { candidate = (await granted())[0]; if (!candidate) { await pause(50); continue; } }
+    if (!candidate) { candidate = K.nextPort(first, others, await granted()); if (!candidate) { await pause(50); continue; } }
     try {
       port = candidate;
       transport = new Transport(port);
@@ -110,14 +109,10 @@ $('connect').onclick = async () => {
       picked = await navigator.serial.requestPort({ filters: [{ usbVendorId: ESPRESSIF }] });
     } catch (problem) {
       if (problem?.name !== 'NotFoundError') throw problem;
-      // Nothing picked. A board picked on an earlier try is remembered, so wait for it.
-      if (!remembered && !(await granted()).length) {
-        say('No board was chosen. If it flickers in and out of the list it is restarting over and over: see "If the board flickers" below.');
-        return;
-      }
+      say('No board was chosen. If it flickers in and out of the list it is restarting over and over: connect again and click it the moment it shows.');
+      return;
     }
-    if (picked) { remembered = true; try { localStorage.setItem('skinwalker-flasher-picked', '1'); } catch { /* storage is off */ } }
-    say(picked ? 'Asking the chip…' : 'Waiting for the board you chose before to show up…');
+    say('Asking the chip…');
     try {
       await catchChip(picked);
     } catch (problem) {

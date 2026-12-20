@@ -111,3 +111,11 @@ export function startWord(lines) {
   return node[1] === '1' ? 'The node started and says ready. It waits for a handheld.'
     : 'The node started but says it is NOT ready (ready=0): its Wi-Fi did not start. Press RST and listen again.';
 }
+
+// Which port to try next. Only the board that was chosen: the same port while it is there, or, once
+// it has gone, one that was not there when it was chosen (the same board back from a restart shows
+// as a new port). Another board the browser already knew is never taken. null: nothing to try yet.
+export function nextPort(chosen, others, now) {
+  if (now.includes(chosen)) return chosen;
+  return now.find(p => !others.includes(p)) ?? null;
+}
