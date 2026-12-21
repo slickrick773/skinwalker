@@ -52,6 +52,7 @@ sound). Upright for a phone: [watch it](https://slickrick773.github.io/skinwalke
 - A Waveshare ESP32-C5-Touch-LCD-3.5.
 - A detector to point it at.
 - Optional: two Seeed XIAO ESP32-C5 boards on battery, for the two-channel test.
+- Optional: a printed case with room for a battery: [GitHub](https://github.com/slickrick773/waveshare-c5-35-battery-case), [MakerWorld](https://makerworld.com/en/models/3871491-battery-case-for-waveshare-esp32-c5-touch-lcd-3-5).
 
 ## The flasher
 
