@@ -6,6 +6,10 @@
 #include <cstring>
 #include <initializer_list>
 
+// Three signals Lookout tells from the air itself, not from a maker's list (Lookout src/air_alerts.h): a
+// Pwnagotchi's beacon, a flood of frames that throw clients off a network, and an open network wearing a
+// locked one's name. Each is a raw 802.11 frame or two, sent as the probe pads are, so the bytes are ours.
+enum class RawKind : uint8_t { None, Pwnagotchi, EvilTwin };
 struct Profile {
     unsigned id;
     const char* label;
@@ -16,6 +20,7 @@ struct Profile {
     const uint8_t* wifiAddress = nullptr;
     const uint8_t* raw = nullptr;   // A whole BLE advertisement of 31 bytes, in place of one built from the fields above.
     unsigned asks = 0;              // Wi-Fi: not a network but a device asking for any. 1 as Flock's cameras do, 2 half like them.
+    RawKind rawKind = RawKind::None;  // Wi-Fi: a raw frame or two from air_raw(), in place of a network or a request.
 };
 
 inline constexpr uint8_t efJohnsonBenchAddress[] = {0x00,0x08,0xB8,0xB0,0x0A,0x01};
@@ -26,6 +31,16 @@ inline constexpr uint8_t seonBenchAddress[] = {0x00,0x1C,0x3C,0xB0,0x0A,0x05};
 // Asking for a network: a block of Liteon's, whose modules Flock's cameras have, and the rest made up.
 inline constexpr uint8_t flockAsksWhole[] = {0x14,0x5A,0xFC,0x00,0x0B,0x01};
 inline constexpr uint8_t flockAsksHalf[] = {0x14,0x5A,0xFC,0x00,0x0B,0x02};
+// The three from-the-air pads. The handheld's own address while it plays each (made up, locally administered);
+// the frames it sends carry their own addresses below.
+inline constexpr uint8_t broadcast[6] = {0xFF,0xFF,0xFF,0xFF,0xFF,0xFF};
+inline constexpr uint8_t pwnagotchiSta[] = {0x02,0x5A,0x4E,0x00,0x0C,0x01};
+inline constexpr uint8_t twinSta[] = {0x02,0x5A,0x4E,0x00,0x0C,0x03};
+// Pwngrid signs every Pwnagotchi beacon with this one sender; that is how Lookout knows one. The rest are ours.
+inline constexpr uint8_t pwnagotchiSigner[] = {0xDE,0xAD,0xBE,0xEF,0xDE,0xAD};
+inline constexpr uint8_t twinOpenBssid[] = {0x02,0x77,0x11,0x00,0x0C,0x01};
+inline constexpr uint8_t twinLockBssid[] = {0x02,0x77,0x11,0x00,0x0C,0x02};
+inline constexpr char twinName[] = "SKINWALKER-TWIN";
 // A drone's own broadcast, Remote ID over Bluetooth: one message each, all from one address. The drone, its
 // number and its pilot do not exist, and both places are in the open sea where the equator meets Greenwich's
 // meridian. The layout is ASTM F3411's, public; the bytes are ours.
@@ -596,6 +611,9 @@ inline constexpr Profile profiles[] = {
     {316, "DRONE PLACE", "", 0xFFFA, 0, 0, nullptr, dronePlace},
     {317, "DRONE PILOT", "", 0xFFFA, 0, 0, nullptr, dronePilot},
     {318, "DRONE OPERATOR", "", 0xFFFA, 0, 0, nullptr, droneOperator},
+    // From the air (Lookout src/air_alerts.h): the handheld's own address, then the raw frames carry the rest.
+    {319, "PWNAGOTCHI", "", 0, 0, 0, pwnagotchiSta, nullptr, 0, RawKind::Pwnagotchi},
+    {320, "EVIL TWIN",   "", 0, 0, 0, twinSta,       nullptr, 0, RawKind::EvilTwin},
 };
 inline constexpr std::size_t profileCount = sizeof profiles / sizeof profiles[0];
 
@@ -621,6 +639,8 @@ inline constexpr ProfileFamily families[] = {
     {"PIGVISION", {308}, 1},
     {"FLOCK WI-FI", {313, 314}, 2},
     {"DRONE ID", {28, 315, 316, 317, 318}, 5},
+    {"PWNAGOTCHI", {319}, 1},
+    {"EVIL TWIN", {320}, 1},
     {"DJI BLE", {302}, 1},
     {"TWO-WAY RADIO", {299, 300, 301}, 3},
     {"CAMERA BLE", {303, 304, 305, 306}, 4},
@@ -808,4 +828,44 @@ inline Asking asking(const Profile& profile) {
     blank(191, 12);
     add({221, 7, 0x00, 0x50, 0xF2, 0x08, 0, 0, 0});
     return frame;
+}
+
+// The raw frames of the three from-the-air pads. Each frame is as the radio sends it, without the four check
+// bytes the hardware adds. Lookout reads a Pwnagotchi and a thrown-off flood from the frame itself, and the
+// open twin from a pass that holds both an open and a locked network of one name.
+struct RawFrames {
+    uint8_t bytes[2][128]{};
+    uint8_t size[2]{};
+    uint8_t count = 0;
+};
+inline RawFrames air_raw(const Profile& profile) {
+    RawFrames out;
+    uint8_t* f = nullptr; std::size_t n = 0;
+    const auto put = [&](std::initializer_list<uint8_t> more) { for (uint8_t b : more) f[n++] = b; };
+    const auto mac = [&](const uint8_t a[6]) { for (int i = 0; i < 6; ++i) f[n++] = a[i]; };
+    const auto beacon = [&](const uint8_t bssid[6], bool locked, const char* name) {
+        put({0x80, 0, 0, 0}); mac(broadcast); mac(bssid); mac(bssid); put({0, 0});   // Beacon; broadcast; the sender; its network.
+        put({0,0,0,0,0,0,0,0});                                                       // Timestamp.
+        put({0x64, 0});                                                               // Beacon interval, 100.
+        put({uint8_t(locked ? 0x11 : 0x01), 0});                                      // Capability: a network, encrypted or not.
+        const uint8_t len = uint8_t(std::strlen(name)); put({0, len});                // The name.
+        for (uint8_t i = 0; i < len; ++i) f[n++] = uint8_t(name[i]);
+        put({1, 1, 0x82});                                                            // One supported rate.
+        put({3, 1, 1});                                                               // Channel 1.
+        if (locked)                                                                   // RSN: WPA2 with CCMP and a pre-shared key.
+            put({48, 20, 1, 0, 0,0x0F,0xAC,4, 1,0, 0,0x0F,0xAC,4, 1,0, 0,0x0F,0xAC,2, 0,0});
+    };
+    switch (profile.rawKind) {
+    case RawKind::Pwnagotchi:                                                         // A beacon signed by the one sender, no name.
+        f = out.bytes[0]; n = 0;
+        put({0x80, 0, 0, 0}); mac(broadcast); mac(pwnagotchiSigner); mac(pwnagotchiSigner); put({0, 0});
+        put({0,0,0,0,0,0,0,0}); put({0x64, 0}); put({0, 0}); put({0, 0}); put({1, 1, 0x82});
+        out.size[0] = uint8_t(n); out.count = 1; break;
+    case RawKind::EvilTwin:                                                           // One name, open and locked, from two addresses.
+        f = out.bytes[0]; n = 0; beacon(twinOpenBssid, false, twinName); out.size[0] = uint8_t(n);
+        f = out.bytes[1]; n = 0; beacon(twinLockBssid, true,  twinName); out.size[1] = uint8_t(n);
+        out.count = 2; break;
+    default: break;
+    }
+    return out;
 }

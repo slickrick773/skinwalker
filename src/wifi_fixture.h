@@ -17,6 +17,7 @@ class WifiFixture {
     std::mutex lock;
     esp_timer_handle_t timer{}, again{};      // The deadline; the next request of a device that asks.
     Asking request;
+    RawFrames raw;                            // The raw frames of a from-the-air pad, when one is playing.
     bool initialized=false, running=false, failed=false;
     unsigned refused=0;                       // Requests the driver has refused in a row.
     int64_t deadline=0;
@@ -48,7 +49,10 @@ class WifiFixture {
         auto& self=*static_cast<WifiFixture*>(arg);
         std::lock_guard<std::mutex> guard(self.lock);
         if(!self.running || esp_timer_get_time()>=self.deadline)return;
-        const auto rc=esp_wifi_80211_tx(WIFI_IF_STA,self.request.bytes,self.request.size,true);
+        esp_err_t rc=ESP_OK;
+        if(self.raw.count)                                   // A from-the-air pad: send its one or two frames each tick.
+            for(uint8_t i=0;i<self.raw.count && rc==ESP_OK;++i)rc=esp_wifi_80211_tx(WIFI_IF_STA,self.raw.bytes[i],self.raw.size[i],true);
+        else rc=esp_wifi_80211_tx(WIFI_IF_STA,self.request.bytes,self.request.size,true);
         if(rc==ESP_OK){self.refused=0;return;}
         // A second of refusals: nothing is going out, so the radio is stopped and the run sees it go off
         // (a fault on the page), with the call and its error kept for the USB line.
@@ -99,6 +103,7 @@ public:
         std::lock_guard<std::mutex> guard(lock);
         call=nullptr;err=ESP_OK;refused=0;
         if(failed || running)return ok("fixture",ESP_ERR_INVALID_STATE);
+        raw=RawFrames{};
         if(!profile.wifiAddress || !seconds || !fixtureChannelAllowed(channel))return ok("fixture",ESP_ERR_INVALID_ARG);
         if(!initialize() || !allowedHere(channel))return false;
         wifi_config_t cfg{};
@@ -109,13 +114,14 @@ public:
         cfg.ap.authmode=WIFI_AUTH_WPA2_PSK;
         memcpy(cfg.ap.password,"synthetic-only",14);
         uint8_t addr[6];memcpy(addr,profile.wifiAddress,sizeof addr);
-        // A device that asks is a station: no network, only its requests.
-        const auto side=profile.asks?WIFI_IF_STA:WIFI_IF_AP;
-        if(!ok("esp_wifi_set_mode",esp_wifi_set_mode(profile.asks?WIFI_MODE_STA:WIFI_MODE_AP)) ||
+        // A device that asks, or a from-the-air pad, is a station: no network of its own, only the frames it sends.
+        const bool station=profile.asks || profile.rawKind!=RawKind::None;
+        const auto side=station?WIFI_IF_STA:WIFI_IF_AP;
+        if(!ok("esp_wifi_set_mode",esp_wifi_set_mode(station?WIFI_MODE_STA:WIFI_MODE_AP)) ||
            !ok("esp_wifi_set_mac",esp_wifi_set_mac(side,addr)) ||
-           (!profile.asks && !ok("esp_wifi_set_config",esp_wifi_set_config(WIFI_IF_AP,&cfg))) ||
+           (!station && !ok("esp_wifi_set_config",esp_wifi_set_config(WIFI_IF_AP,&cfg))) ||
            !ok("esp_wifi_start",esp_wifi_start()) ||
-           (profile.asks && !ok("esp_wifi_set_channel",esp_wifi_set_channel(cfg.ap.channel,WIFI_SECOND_CHAN_NONE)))){
+           (station && !ok("esp_wifi_set_channel",esp_wifi_set_channel(cfg.ap.channel,WIFI_SECOND_CHAN_NONE)))){
             stopLocked();return false;
         }
         running=true;
@@ -128,9 +134,16 @@ public:
            !ok("esp_wifi_get_channel",esp_wifi_get_channel(&onChannel,&secondary)) ||
            (onChannel!=cfg.ap.channel && !ok("channel_check",ESP_ERR_INVALID_STATE)) ||
            !ok("esp_timer_start_once",esp_timer_start_once(timer,duration))){stopLocked();return false;}
-        if(profile.asks) {
-            request=asking(profile);
-            if(!ok("esp_wifi_80211_tx",esp_wifi_80211_tx(WIFI_IF_STA,request.bytes,request.size,true)) ||
+        if(profile.asks || profile.rawKind!=RawKind::None) {
+            esp_err_t first=ESP_OK;
+            if(profile.rawKind!=RawKind::None) {
+                raw=air_raw(profile);
+                for(uint8_t i=0;i<raw.count && first==ESP_OK;++i)first=esp_wifi_80211_tx(WIFI_IF_STA,raw.bytes[i],raw.size[i],true);
+            } else {
+                request=asking(profile);
+                first=esp_wifi_80211_tx(WIFI_IF_STA,request.bytes,request.size,true);
+            }
+            if(!ok("esp_wifi_80211_tx",first) ||
                !ok("esp_timer_start_periodic",esp_timer_start_periodic(again,100000))) {
                 esp_timer_stop(timer);stopLocked();return false;
             }

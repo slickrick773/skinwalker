@@ -4,6 +4,7 @@
 #include "name_watchlist.h"
 #include "flock_probe.h"
 #include "skateboard/core/remote_id.h"
+#include "skateboard/core/beacon_frame.h"
 #include "../src/profiles.h"
 #include <cassert>
 #include <cstring>
@@ -67,6 +68,7 @@ int main() {
     skateboard::core::RemoteId drone;
     std::set<unsigned> matchedVendors;
     for (const auto& p : profiles) {
+        if (p.rawKind != RawKind::None) continue;   // Read from the frame, not the fields: checked by air_raw() below.
         if (p.asks) {           // Lookout's own reading of the request, and what it makes of the answer.
             const auto request = asking(p);
             const char* reads = flockProbe(request.bytes, request.size);
@@ -140,6 +142,19 @@ int main() {
             assert(hit && !std::strcmp(rules.ble[hit - 1].label, "AXON GEAR"));
             assert(rules.tier(hit) == recon::watchAlert);
         }
+    }
+    {   // The three from-the-air pads send exactly the frames Lookout's air_alerts.h reads. Made-up addresses,
+        // but the Pwnagotchi signer is the real one, since that is the whole signature.
+        const auto pwn = air_raw(profiles[318]);   // id 319
+        assert(profiles[318].rawKind == RawKind::Pwnagotchi && pwn.count == 1);
+        assert((pwn.bytes[0][0] & 0xFC) == 0x80 && !std::memcmp(pwn.bytes[0] + 10, pwnagotchiSigner, 6));
+        assert(pwn.bytes[0][24 + 12] == 0 && pwn.bytes[0][24 + 13] == 0);  // No name in the beacon.
+        const auto tw = air_raw(profiles[319]);    // id 320
+        assert(profiles[319].rawKind == RawKind::EvilTwin && tw.count == 2);
+        skateboard::core::BeaconNetwork open{}, lock{};
+        assert(skateboard::core::beaconNetwork(tw.bytes[0], tw.size[0], 1, -40, open) && open.security == 0);
+        assert(skateboard::core::beaconNetwork(tw.bytes[1], tw.size[1], 1, -40, lock) && lock.security == 1);
+        assert(!std::strcmp(open.name, twinName) && !std::strcmp(lock.name, twinName) && std::memcmp(open.bssid, lock.bssid, 6));
     }
     // The made-up drone, put together from its four messages.
     assert(!std::strcmp(drone.id, "SKINWALKERTEST000001") && !std::strcmp(drone.pilotId, "NO SUCH PILOT"));

@@ -15,7 +15,7 @@ def windows(mask):
         return None
     if not 0 <= mask < (1 << 20):
         raise ValueError("invalid target-window mask")
-    return mask.bit_count()
+    return bin(mask).count("1")
 
 
 def read_reports(ports, seconds):

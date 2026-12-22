@@ -15,7 +15,7 @@ address blocks, invented devices behind them.
 > test. Transmitting signals that imitate other devices may be regulated where you are; you are responsible for
 > complying with local law. The author does not condone any illegal use.
 
-**[Flash it](https://slickrick773.github.io/skinwalker/)** · [Get v0.1.0](../../releases/latest) · [Release notes](docs/releases/v0.1.0.md)
+**[Flash it](https://slickrick773.github.io/skinwalker/)** · [Get v0.2.0](../../releases/latest) · [Release notes](docs/releases/v0.2.0.md)
 
 ## What is in it
 
@@ -31,7 +31,7 @@ address blocks, invented devices behind them.
 Desk drawings of the firmware's own pages. The film: [watch it](https://slickrick773.github.io/skinwalker/film/skinwalker-0.1.0.mp4) (42 s, no
 sound). Upright for a phone: [watch it](https://slickrick773.github.io/skinwalker/film/skinwalker-0.1.0-portrait.mp4).
 
-- 318 signals. A few are controls that should not alert. Five tabs: Trackers, Hacker, Cameras, Field, Fleet.
+- 320 signals. A few are controls that should not alert. Five tabs: Trackers, Hacker, Cameras, Field, Fleet.
 - Adult toys, as Lookout tells them. Behind the ADULT TOYS switch in SETTINGS, SIGNALS; off the pads until you turn it on. A
   bench start over USB does not ask the switch.
 - A glossary on the board: the pads, the makers, the terms, and why you would want to know.
@@ -75,7 +75,7 @@ Open it in desktop Chrome or Edge, plug the board in, write. It flashes the hand
 After writing, press RST. If the chip does not answer, put the board in download mode by hand: hold BOOT, tap RST,
 release BOOT, then connect again.
 
-Offline, the same page is in `skinwalker-0.1.0-installer.zip` from [the release](../../releases/latest): unzip it,
+Offline, the same page is in `skinwalker-0.2.0-installer.zip` from [the release](../../releases/latest): unzip it,
 run `python3 -m http.server 8765 --bind 127.0.0.1` in that folder and open `http://127.0.0.1:8765`. Opening
 `index.html` straight from the folder does not work.
 
@@ -94,9 +94,9 @@ The timings, the faults and the nodes in full: [docs/USING.md](docs/USING.md).
 
 | File | What |
 | --- | --- |
-| `skinwalker-0.1.0-installer.zip` | The flasher and its images, to run offline |
-| `skinwalker-0.1.0-papers.zip` | The disclaimer, the credits and the licences' texts |
-| `skinwalker-0.1.0-handheld-relink.zip` `skinwalker-0.1.0-node-relink.zip` | Each image's compiled parts, the source of the Arduino core and its libraries, and the script that links them again |
+| `skinwalker-0.2.0-installer.zip` | The flasher and its images, to run offline |
+| `skinwalker-0.2.0-papers.zip` | The disclaimer, the credits and the licences' texts |
+| `skinwalker-0.2.0-handheld-relink.zip` `skinwalker-0.2.0-node-relink.zip` | Each image's compiled parts, the source of the Arduino core and its libraries, and the script that links them again |
 | `SHA256SUMS.txt` | Checksums of all of the above |
 
 ## How it was checked

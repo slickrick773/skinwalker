@@ -115,7 +115,7 @@ int main() {
     radioTick(0);assert(!fault && !active && adv.on && !adv.stops);
     adv.on=false;adv.stopOk=true;nodeController.stuck=false;
     schedule.start(1);radioTick(1);assert(active && adv.on && !fault);
-    static_assert(profileCount == 318);
+    static_assert(profileCount == 320);   // + two from-the-air Wi-Fi pads, 2026-12-21.
     reset();selected=38;
     schedule.start(1000,Timing::Single);
     radioTick(1000);

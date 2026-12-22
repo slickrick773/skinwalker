@@ -13,7 +13,7 @@ def count(mask):
         return None
     if type(mask) is not int or not 0 <= mask < 1 << WINDOWS:
         raise ValueError("expected a 20-window ordinal mask or null")
-    return mask.bit_count()
+    return bin(mask).count("1")
 
 
 def compare(runs):
