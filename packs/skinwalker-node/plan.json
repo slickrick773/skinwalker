@@ -1,9 +1,9 @@
 {
   "chip": "esp32c5",
   "board": "skinwalker-node",
-  "program": "Skinwalker node c3679fe",
-  "commit": "c3679fe19df87cee069e3d1a93038c6b756de764",
-  "assembledAt": 1797748008,
+  "program": "Skinwalker node 240f2cf",
+  "commit": "240f2cff925b3ab76b9e30dbdb5bdd4b5349998f",
+  "assembledAt": 1797919037,
   "parts": [
     {
       "file": "bootloader.bin",
@@ -30,8 +30,8 @@
       "file": "firmware.bin",
       "offset": 65536,
       "bytes": 1349888,
-      "sha256": "2ef35cc784b13c1265222a220c93d0a6061e80dd2ab518b60e12a77bfd8b8e6a",
-      "md5": "8d35b4d2a0147d739c937b7673428a3e"
+      "sha256": "b3e2a99c409c58fa4bb91289f4f19224a69022842dcce0d61133f71dceb1a198",
+      "md5": "ffdd96e6eb651c02ffb3f8c2454c699f"
     }
   ]
 }
