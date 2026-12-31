@@ -1,9 +1,9 @@
 {
   "chip": "esp32c5",
   "board": "skinwalker",
-  "program": "Skinwalker handheld 240f2cf",
-  "commit": "240f2cff925b3ab76b9e30dbdb5bdd4b5349998f",
-  "assembledAt": 1797919026,
+  "program": "Skinwalker handheld f25d801",
+  "commit": "f25d801c51966b54baecf545cd129e9a9eb53f0b",
+  "assembledAt": 1798702425,
   "parts": [
     {
       "file": "bootloader.bin",
@@ -29,9 +29,9 @@
     {
       "file": "firmware.bin",
       "offset": 65536,
-      "bytes": 1929136,
-      "sha256": "74796dd7f4db40d8a05f34dc53a50631eb5df4abb533cd6ad221d8f0ab2f8f0f",
-      "md5": "81244f68f2c2e77fa2dfd69c5d329798"
+      "bytes": 1929264,
+      "sha256": "1840f7a4c6b1e0901420184b9805b6c1c78d21adbb4b30467fed391a76a07a76",
+      "md5": "0a826197d960453a1e453f8555b3cf04"
     }
   ]
 }
