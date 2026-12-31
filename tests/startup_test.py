@@ -1,6 +1,6 @@
 """Check both startup paths, including storage before the first count reservation."""
 from pathlib import Path
-import subprocess, tempfile, unittest
+import re, subprocess, tempfile, unittest
 
 root=Path(__file__).resolve().parents[1]
 class Startup(unittest.TestCase):
@@ -10,6 +10,13 @@ class Startup(unittest.TestCase):
         self.assertTrue("pads" in (root/"DISCLAIMER.md").read_text())
         release=(root/"docs/releases/v0.1.0.md").read_text()
         self.assertTrue("before key support" in release and "idle" in release)
+    def test_version(self):
+        # What the board shows is the release the README offers, and that release has notes.
+        version=(root/"src/version.h").read_text().split('"')[1]
+        readme=(root/"README.md").read_text()
+        self.assertTrue("[Get v%s]"%version in readme and "docs/releases/v%s.md"%version in readme)
+        self.assertEqual(set(re.findall(r"skinwalker-([0-9.]+)-(?:installer|papers|handheld|node)",readme)),{version})
+        self.assertTrue((root/("docs/releases/v%s.md"%version)).read_text().startswith("# Skinwalker v%s\n"%version))
     def test_hand_host(self):
         self.assertTrue("beginBleHost(" in (root/"src/main.cpp").read_text())
     def test_node_host(self):

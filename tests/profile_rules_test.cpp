@@ -155,6 +155,7 @@ int main() {
         assert(skateboard::core::beaconNetwork(tw.bytes[0], tw.size[0], 1, -40, open) && open.security == 0);
         assert(skateboard::core::beaconNetwork(tw.bytes[1], tw.size[1], 1, -40, lock) && lock.security == 1);
         assert(!std::strcmp(open.name, twinName) && !std::strcmp(lock.name, twinName) && std::memcmp(open.bssid, lock.bssid, 6));
+        assert((open.bssid[0] & 2) && (lock.bssid[0] & 2) && !(open.bssid[0] & 1) && !(lock.bssid[0] & 1));   // Made up, both, and one sender's.
     }
     // The made-up drone, put together from its four messages.
     assert(!std::strcmp(drone.id, "SKINWALKERTEST000001") && !std::strcmp(drone.pilotId, "NO SUCH PILOT"));

@@ -39,7 +39,8 @@ inline constexpr uint8_t twinSta[] = {0x02,0x5A,0x4E,0x00,0x0C,0x03};
 // Pwngrid signs every Pwnagotchi beacon with this one sender; that is how Lookout knows one. The rest are ours.
 inline constexpr uint8_t pwnagotchiSigner[] = {0xDE,0xAD,0xBE,0xEF,0xDE,0xAD};
 inline constexpr uint8_t twinOpenBssid[] = {0x02,0x77,0x11,0x00,0x0C,0x01};
-inline constexpr uint8_t twinLockBssid[] = {0x02,0x77,0x11,0x00,0x0C,0x02};
+// Another maker's first three bytes than the open one's: Lookout from 0.9 takes a pair by one maker for one shop's own two networks.
+inline constexpr uint8_t twinLockBssid[] = {0x02,0x5C,0x83,0x00,0x0C,0x02};
 inline constexpr char twinName[] = "SKINWALKER-TWIN";
 // A drone's own broadcast, Remote ID over Bluetooth: one message each, all from one address. The drone, its
 // number and its pilot do not exist, and both places are in the open sea where the equator meets Greenwich's
@@ -832,7 +833,7 @@ inline Asking asking(const Profile& profile) {
 
 // The raw frames of the three from-the-air pads. Each frame is as the radio sends it, without the four check
 // bytes the hardware adds. Lookout reads a Pwnagotchi and a thrown-off flood from the frame itself, and the
-// open twin from a pass that holds both an open and a locked network of one name.
+// open twin from an open and a locked network of one name, by two makers, that stay half a minute.
 struct RawFrames {
     uint8_t bytes[2][128]{};
     uint8_t size[2]{};

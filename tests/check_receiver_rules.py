@@ -56,4 +56,11 @@ with tempfile.TemporaryDirectory() as directory:
                     "-I", work / "firmware/ws_c5_35/src", root / "tests/rule_cases_test.cpp",
                     "-o", binary], check=True)
     subprocess.run([binary], input="\n".join(lines) + "\n", text=True, check=True)
+    # The twin's rule is newer than the rules pin: the pad is held against it as Lookout 0.9.0 has it.
+    twin = "c16820653f6dfbc1584709a37d4142af2acd80f2"
+    subprocess.run(["git", "-C", receiver, "archive", "-o", work / "twin.tar", twin, "src/twin_watch.h"], check=True)
+    subprocess.run(["tar", "-xf", work / "twin.tar", "-C", work], check=True)
+    subprocess.run(["c++", "-std=c++17", "-Wall", "-Wextra", "-I", work / "src", "-I", work / "include", "-I", root / "src",
+                    root / "tests/twin_rule_test.cpp", "-o", binary], check=True)
+    subprocess.run([binary], check=True)
 print("Receiver rule checks passed against", revision[:12], "with Skateboard", kit_revision[:12])
