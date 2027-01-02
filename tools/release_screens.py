@@ -67,25 +67,7 @@ SHEETS = {
     "sheet-2": ["side/settings-signals", "side/glossary-list", "side/glossary-entry"],
     "sheet-3": ["side/cameras-new", "side/family-tattile", "side/fleet-new"],
 }
-# The film: frame, seconds, and what a caption under it would say (written to no picture:
-# this ffmpeg has no drawtext; see captions()).
-FILM = [
-    ("landing", 2.5, "PICK A FAMILY"),
-    ("family", 2.5, "PICK A SIGNAL"),
-    *[("run-%03d" % s, 1.0, "IT RUNS, THEN STOPS BY ITSELF") for s in range(0, 6)],
-    *[("run-%03d" % s, 1.0, "IT RUNS, THEN STOPS BY ITSELF") for s in (15, 16, 17)],
-    *[("run-%03d" % s, 1.0, "IT RUNS, THEN STOPS BY ITSELF") for s in (177, 178, 179)],
-    ("run-done", 2.5, "IT RUNS, THEN STOPS BY ITSELF"),
-    ("settings-signals-2", 2.5, "GUIDED TEST"),
-    ("guided-pick", 2.5, "GUIDED TEST"),
-    *[("guided-run-%03d" % s, 1.0, "GUIDED TEST") for s in (1, 2, 3)],
-    ("guided-results", 2.5, "GUIDED TEST"),
-    ("settings-device-2", 2.5, "GLOSSARY ON THE BOARD"),
-    ("glossary-list", 2.5, "GLOSSARY ON THE BOARD"),
-    ("glossary-entry", 3.0, "GLOSSARY ON THE BOARD"),
-    ("settings-screen", 2.5, "SETTINGS"),
-    ("landing", 1.5, ""),
-]
+# The film is the frames named cut-NNN-MMMM, in order, each held MMMM ms.
 
 HOST = r'''
 #include <fstream>
@@ -288,22 +270,78 @@ int main(int, char** argv) {
         assert(d.seen("DASH CAM").x);
         d.shot("family-cameras");
     }
-    {
+    for (const Size size : {Size{480, 320}, Size{320, 480}}) {
         // What v0.3.0 added, at the end of two places: the new pads of CAMERAS, one of them opened, and of FLEET.
-        Desk d{{480, 320}};
-        d.place(ProfilePads::Cameras);
-        for (int i = 0; i < 80 && d.pad(366, true).h < 30; ++i) d.drag(-40);
-        assert(d.pad(366, true).h >= 30);
-        d.shot("cameras-new");
-        d.press(342, true);
-        d.shot("family-tattile");
+        {
+            Desk d{size};
+            d.place(ProfilePads::Cameras);
+            for (int i = 0; i < 80 && d.pad(366, true).h < 30; ++i) d.drag(-40);
+            assert(d.pad(366, true).h >= 30);
+            d.shot("cameras-new");
+            d.press(342, true);
+            d.shot("family-tattile");
+        }
+        {
+            Desk d{size};
+            d.place(ProfilePads::Fleet);
+            for (int i = 0; i < 80 && d.pad(341, false).h < 44; ++i) d.drag(-40);
+            assert(d.pad(341, false).h >= 44);
+            d.shot("fleet-new");
+        }
     }
-    {
-        Desk d{{480, 320}};
+    for (const Size size : {Size{480, 320}, Size{320, 480}}) {
+        // The film: a quick cut through the pads worth seeing. Each frame's name ends in how long it is held, in ms.
+        Desk d{size};
+        unsigned n = 0;
+        char name[32];
+        const auto cut = [&](unsigned ms) { std::snprintf(name, sizeof name, "cut-%03u-%04u", n++, ms); d.shot(name); };
+        const auto run = [&](unsigned id, unsigned seconds) {
+            d.press(id);
+            assert(schedule.running);
+            for (unsigned s = 0; s < seconds; ++s) { cut(350); d.pass(1000); }
+            d.press(id);
+            assert(!schedule.running);
+        };
+        const auto roll = [&](unsigned id) {       // Down the page to a pad, a frame a step.
+            for (int i = 0; i < 80 && d.pad(id, false).h < 44; ++i) { d.drag(-40); cut(70); }
+            assert(d.pad(id, false).h >= 44);
+        };
+        cut(900);
+        d.place(ProfilePads::Hacker);
+        cut(700);
+        run(319, 4);                               // PWNAGOTCHI
+        run(320, 3);                               // EVIL TWIN
+        d.place(ProfilePads::Cameras);
+        cut(500);
+        roll(333);                                 // To the end: SPY CAMERA.
+        cut(500);
+        d.press(342, true);                        // TATTILE 1-24 opened.
+        cut(800);
+        d.tap(d.chip);
+        d.place(ProfilePads::Field);
+        cut(500);
+        d.press(28, true);                         // DRONE ID opened, and one of them played.
+        cut(600);
+        run(28, 3);
+        d.tap(d.chip);
         d.place(ProfilePads::Fleet);
-        for (int i = 0; i < 80 && d.pad(341, false).h < 44; ++i) d.drag(-40);
-        assert(d.pad(341, false).h >= 44);
-        d.shot("fleet-new");
+        cut(400);
+        roll(341);
+        cut(500);
+        d.tap(d.chip); d.tab(2);                   // The glossary's page for PWNAGOTCHI.
+        d.word("GLOSSARY");
+        d.word("PWNAGOTCHI");
+        assert(d.app().route() == 4);
+        cut(2200);
+        d.tap(d.chip); d.tap(d.chip); d.tap(d.chip);
+        d.place(ProfilePads::Hacker);
+        for (int k = 0; k < 6; ++k) {              // Six of the colour themes on one page.
+            d.tap(d.chip); d.tab(0);
+            d.word("THEME");
+            d.tap(d.chip);
+            cut(450);
+        }
+        cut(1000);
     }
 }
 '''
@@ -351,22 +389,11 @@ def sheet(pages):
     return len(pages) * width, height, b"".join(rows)
 
 
-def captions():
-    """The film's captions and when each would show, for whoever adds them later."""
-    out, at = [], 0.0
-    for _, seconds, words in FILM:
-        if words and out and out[-1][2] == words:
-            out[-1][1] = at + seconds
-        elif words:
-            out.append([at, at + seconds, words])
-        at += seconds
-    return out
-
-
 def film(pages, out, ffmpeg, upright=False):
     """The walk as H.264 at twice the size, and as a GIF at the board's own. Upright: the same walk
     drawn upright, three times the size in the middle of 1080x1920, for a phone held upright."""
-    stills = [(pages[("upright/" if upright else "side/") + name], seconds) for name, seconds, _ in FILM]
+    way = "upright/" if upright else "side/"
+    stills = [(pages[name], int(name[-4:]) / 1000.0) for name in sorted(pages) if name.startswith(way + "cut-")]
     width, height = stills[0][0][:2]
 
     def encode(rate, arguments, target):
@@ -416,8 +443,6 @@ def main():
     print("film: %s and %s, %.1f s" % (mp4.name, gif.name, seconds))
     tall, _, seconds = film(pages, chosen.out, ffmpeg, upright=True)
     print("film, upright: %s, %.1f s" % (tall.name, seconds))
-    for start, end, words in captions():
-        print("  caption %5.1f to %5.1f s: %s" % (start, end, words))
 
 
 if __name__ == "__main__":

@@ -20,7 +20,7 @@ address blocks, invented devices behind them.
 ## What is in it
 
 <p>
-<img src="docs/releases/v0.1.0/skinwalker-0.1.0.gif" width="49%" alt="A walk through the pages">
+<img src="docs/releases/v0.3.0/skinwalker-0.3.0.gif" width="49%" alt="A quick cut through the pads">
 <img src="docs/releases/v0.3.0/04-guided-run.png" width="49%" alt="A guided test running">
 </p>
 
@@ -30,8 +30,8 @@ address blocks, invented devices behind them.
 
 ![New in v0.3.0: the end of CAMERAS, a plate reader maker's 24 address blocks opened, the end of FLEET](docs/releases/v0.3.0/sheet-3.png)
 
-Desk drawings of the firmware's own pages. The film: [watch it](https://slickrick773.github.io/skinwalker/film/skinwalker-0.1.0.mp4) (42 s, no
-sound). Upright for a phone: [watch it](https://slickrick773.github.io/skinwalker/film/skinwalker-0.1.0-portrait.mp4).
+Desk drawings of the firmware's own pages. The film: [watch it](https://slickrick773.github.io/skinwalker/film/skinwalker-0.3.0.mp4) (18 s, no
+sound). Upright for a phone: [watch it](https://slickrick773.github.io/skinwalker/film/skinwalker-0.3.0-portrait.mp4).
 
 - 389 signals, one for every entry on Lookout's list. A few are controls that should not alert. Five tabs: Trackers, Hacker, Cameras, Field, Fleet.
 - Adult toys, as Lookout tells them. Behind the ADULT TOYS switch in SETTINGS, SIGNALS; off the pads until you turn it on. A
