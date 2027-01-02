@@ -92,9 +92,10 @@ int main() {
             if (p.wifiAddress[0] & 0x02) {  // Name fixture: only the network name may match.
                 assert(!hit);
                 const auto named = rules.matchName(p.name);
-                assert(named && rules.tier(named) == recon::watchAlert);
+                const bool spy = p.id >= 333 && p.id <= 335, fleet = p.id == 324;   // Hidden cameras are a medium alert; a fleet's camera marks the row.
+                assert(named && rules.tier(named) == (spy ? recon::watchWarn : fleet ? recon::watchCorroborate : recon::watchAlert));
                 const char* label = rules.names[named - rules.bleCount - 1].label;
-                assert(!std::strcmp(label, std::strcmp(p.label, "NAME GOPRO") ? "DASH CAM" : "ACTION CAM"));
+                assert(!std::strcmp(label, spy ? "SPY CAMERA" : std::strcmp(p.label, "NAME GOPRO") ? "DASH CAM" : "ACTION CAM"));
                 continue;
             }
             if (p.id == 126) { assert(!hit); continue; }  // A414F2: Lookout no longer lists it.
@@ -105,7 +106,17 @@ int main() {
         }
         if (p.id < 9) continue;
         const auto hit = rules.matchBle(p.company ? p.company : recon::noCompany, p.name, p.service, p.makerData ? p.makerData : 0xFFFF);
-        if (p.id >= 281) {
+        if (p.id >= 325) {       // What Lookout listed between 0.9 and 0.11, in the order of the profiles.
+            const struct { const char* label; int tier; } later[] = {
+                {"MESHCORE", recon::watchCorroborate}, {"KARR ALARM", recon::watchCorroborate}, {"KARR ALARM", recon::watchCorroborate},
+                {"SMARTTAG", recon::watchCorroborate}, {"CAM GLASSES", recon::watchWarn},
+                {"MOTIVE", recon::watchAlert}, {"MOTIVE", recon::watchAlert}, {"MOTIVE", recon::watchAlert},
+            };
+            assert(p.id - 325 < sizeof later / sizeof later[0]);
+            const auto& want = later[p.id - 325];
+            assert(hit && !std::strcmp(rules.label(hit), want.label) && rules.tier(hit) == want.tier);
+            assert(advertisement(p).size);
+        } else if (p.id >= 281) {
             const auto& want = added[p.id - 281];
             assert(hit && !std::strcmp(rules.label(hit), want.label) && rules.tier(hit) == want.tier);
             // The bytes sent read back as the kit reads them.

@@ -39,7 +39,7 @@ class Generated(unittest.TestCase):
         chosen = run_all.select(CASES, rules_path=BEFORE)
         self.assertEqual(len(chosen), 145)
         self.assertEqual([len(run_all.select(CASES, k, rules_path=BEFORE)) for k in ("vendor", "ble", "wifi")], [111, 22, 12])
-        self.assertEqual(sum(c["kind"] == "vendor" for c in CASES), 210)
+        self.assertEqual(sum(c["kind"] == "vendor" for c in CASES), 267)
 
     def test_identities_unique_and_unmarked(self):
         self.assertEqual(len({c["address"] for c in CASES}), len(CASES))
@@ -193,8 +193,11 @@ def three():
 def wifi_two():
     """A vendor prefix and a Wi-Fi name case."""
     kinds = {}
+    with open(RULES_BEFORE_CHANNELS, newline="") as source:      # Cases the kept sheets already hold.
+        held = {(r["rule_group"], r["match_evidence"]) for r in csv.DictReader(source)}
     for c in run_all.select(CASES, wifi=True):
-        kinds.setdefault(c["kind"], c)
+        if (c["rule_group"], c["match_evidence"]) in held:
+            kinds.setdefault(c["kind"], c)
     return [kinds["vendor"], kinds["wifi"]]
 
 
@@ -381,16 +384,16 @@ class Runner(unittest.TestCase):
 
     def test_wifi_selection(self):
         chosen = run_all.select(CASES, wifi=True)
-        self.assertEqual(len(chosen), 222)
-        self.assertEqual(len(run_all.select(CASES, "vendor", wifi=True)), 210)
+        self.assertEqual(len(chosen), 283)
+        self.assertEqual(len(run_all.select(CASES, "vendor", wifi=True)), 267)
         self.assertTrue(all(c["radio"] == "wifi" for c in chosen))
 
     def test_sweep_estimate(self):
         chosen = run_all.select(CASES, wifi=True)
         for channel in (6, 11, 36, 48, 149):
             best, worst = run_all.estimate(chosen, channel, sweep=True)
-            self.assertLess(best, 70 * 60)
-            self.assertLess(worst, 4 * 3600)
+            self.assertLess(best, 90 * 60)      # 283 cases: about 85 minutes.
+            self.assertLess(worst, 5 * 3600)
             # Every case's window holds two full passes.
             self.assertGreaterEqual(run_all.SWEEP_WINDOW, 2 * run_all.SWEEP_S)
 
@@ -408,7 +411,10 @@ class Fold(unittest.TestCase):
             rules, coverage = tmp / "RULES.csv", tmp / "COVERAGE.md"
             shutil.copy(BEFORE, rules)
             shutil.copy(COVERAGE_BEFORE, coverage)
-            earlier = next(c for c in CASES if not c["match_evidence"] in {k[1] for k in run_all.desk_only(BEFORE)})
+            with open(BEFORE, newline="") as source:
+                held = {(r["rule_group"], r["match_evidence"]) for r in csv.DictReader(source)}
+            earlier = next(c for c in CASES if (c["rule_group"], c["match_evidence"]) in held
+                           and not c["match_evidence"] in {k[1] for k in run_all.desk_only(BEFORE)})
             results = tmp / "run.jsonl"
             lines = [json.dumps({"bench": "rules", "cases_sha256": DIGEST})]
             for c, ok in ((cases[0], True), (cases[1], False), (earlier, True)):

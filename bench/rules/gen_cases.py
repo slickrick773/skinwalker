@@ -77,10 +77,13 @@ def ble_address(profile_id):
 
 def ble_conditions(evidence):
     """RULES.csv BLE evidence as Lookout's entry fields: company, name start, service, maker bytes."""
-    cond = dict(company=None, name=None, service=None, maker=None, dated=False)
+    cond = dict(company=None, name=None, service=None, maker=None, dated=False, eight=False)
     for part in evidence.split(" + "):
         if part == "name is a dated serial":
             cond["dated"] = True
+            continue
+        if part == "then eight letters or digits and no more":
+            cond["eight"] = True
             continue
         for key, word in (("name", "name starts "), ("company", "company "), ("service", "service "),
                           ("maker", "maker bytes ")):
@@ -105,6 +108,7 @@ def ble_matches(cond, profile):
     return ((cond["company"] is None or cond["company"] == company)
             and (cond["name"] is None or profile["name"].startswith(cond["name"]))
             and (not cond["dated"] or dated_serial(profile["name"]))
+            and (not cond["eight"] or bool(re.fullmatch(r"[0-9A-Za-z]{8}", profile["name"][len(cond["name"] or ""):])))
             and (cond["service"] is None or cond["service"] == (profile["service"] or None))
             and (cond["maker"] is None or cond["maker"] == maker))
 
@@ -134,8 +138,11 @@ def build(rules, profiles):
         elif a[0] & 0x02:
             for r in rules:
                 if r["rule_group"] == "Wi-Fi name":
-                    start = r["match_evidence"].removeprefix("SSID / requested SSID starts ")
-                    if p["name"].lower().startswith(start.lower()):
+                    # Lookout's precedence again: the stronger tier, and the first of equals.
+                    shaped = re.fullmatch(r"SSID is (.*) and four digits", r["match_evidence"])
+                    start = shaped[1] if shaped else r["match_evidence"].removeprefix("SSID / requested SSID starts ")
+                    if p["name"].lower().startswith(start.lower()) and (
+                            not shaped or re.fullmatch(r"[0-9]{4}", p["name"][len(start):])):
                         chosen.setdefault(id(r), p)
         else:
             fits = [r for r in vendor if begins(a, *r["match_evidence"].split("/")[:1],
@@ -184,7 +191,8 @@ def header(cases):
             out.append(f'{{{c["case"]},{bytes_(bytes.fromhex(c["address"]))},{c_string(c["name"])},'
                        f'{bytes_(raw)},{bits},nullptr}},')
         else:
-            start = c["match_evidence"].removeprefix("SSID / requested SSID starts ")
+            shaped = re.fullmatch(r"SSID is (.*) and four digits", c["match_evidence"])
+            start = shaped[1] if shaped else c["match_evidence"].removeprefix("SSID / requested SSID starts ")
             out.append(f'{{{c["case"]},{bytes_(bytes.fromhex(c["address"]))},{c_string(c["name"])},'
                        f'{{0,0,0,0,0}},0,{c_string(start)}}},')
     out.append("};")

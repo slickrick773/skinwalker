@@ -51,9 +51,11 @@ def ble():
         if maker and maker.strip() not in ("0xFFFF",):
             parts.append("maker bytes " + maker.strip())
         if shape:
-            if shape.strip() != "recon::nameDatedSerial":
+            shapes = {"recon::nameDatedSerial": "name is a dated serial",
+                      "recon::nameEightMore": "then eight letters or digits and no more"}
+            if shape.strip() not in shapes:
                 raise ValueError("Unknown shape of name: " + shape)
-            parts.append("name is a dated serial")
+            parts.append(shapes[shape.strip()])
         tier_text = TIERS[tier] + ("; HIGH after 10 min" if minutes and minutes.strip() != "0" else "")
         yield ("BLE advertisement", label, " + ".join(parts), tier_text,
                f"ble_watchlist.h L{number}", family)
@@ -61,10 +63,14 @@ def ble():
 
 def names():
     for number, line in enumerate(show("src/name_watchlist.h").splitlines(), 1):
-        m = re.match(r'\s*\{"([^"]*)","([^"]*)",recon::(\w+)(,recon::networkRemoteId)?\}', line)
+        m = re.match(r'\s*\{"([^"]*)","([^"]*)",recon::(\w+)(,recon::networkRemoteId)?(,0,recon::nameFourDigits)?\}', line)
         if not m:
+            if re.match(r'\s*\{"', line):
+                raise ValueError("A name line this does not read: " + line.strip())
             continue
-        if m[4]:
+        if m[5]:
+            yield ("Wi-Fi name", m[2], "SSID is " + m[1] + " and four digits", TIERS[m[3]], f"name_watchlist.h L{number}", "")
+        elif m[4]:
             yield ("Wi-Fi frame", m[2], "Wi-Fi Remote ID flag", TIERS[m[3]], f"name_watchlist.h L{number}", "")
         else:
             yield ("Wi-Fi name", m[2], "SSID / requested SSID starts " + m[1], TIERS[m[3]],

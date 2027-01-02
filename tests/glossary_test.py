@@ -32,6 +32,7 @@ static bool starts(const char* text, const char* with) { return !std::strncmp(te
 static const char* entryName(unsigned id, const char* label) {
     if (ProfilePads::adultToy(id)) return "ADULT TOYS";
     if (starts(label, "IP CAM ")) return "IP CAM";
+    if (starts(label, "TATTILE ")) return "TATTILE";
     return label;
 }
 

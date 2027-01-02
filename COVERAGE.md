@@ -4,7 +4,14 @@ Skinwalker's signal library follows the rules of Lookout, the first detector it 
 
 Rule inventory: last made at Lookout `ce063c2`; `lookout-rules.pin` has moved since with no rule changed. [Rule inventory](RULES.csv) lists each compiled table entry, its exact match, tier, emitter, board evidence and source line; `tools/rules_from_lookout.py` regenerates it from Lookout at the pin.
 
-## Where it stands: 2026-12-17
+## Where it stands: 2027-01-01
+
+Lookout `08ae348`, Skateboard `759daf7`. 386 rows: 383 rules and 3 negative controls; every rule has an emitter. 69 signals are new since the last
+inventory (321 to 389): 57 makers' addresses (48 of them Tattile's, over two pads), eight Bluetooth signs and four network names. Each was played once from
+the cable, 6 s, beside a Lookout 3.5" handheld, and its row in the inventory says what that handheld did; no pad was tapped by hand and no screen was read.
+The unattended rule bench has 374 cases; its witness has not been flashed since, and none of the new cases has been through it.
+
+## History: 2026-12-17
 
 **2026-12-18.** Lookout toned down or renamed eight lines (its `docs/DETECTION_COVERAGE.md` lists them), and took one off: a name beginning `Launch`. The inventory is 317 rows since: 314 rules and 3 negative controls, 307 of the rules on the handheld. Signal 276 (Launch) stays as a control with no pad, as 126 is. The bench has 305 cases (210 vendor prefixes, 83 Bluetooth, 12 Wi-Fi names). The changed lines are desk-checked against Lookout's rules at the pin; none has been sent over the air since. The paragraph below is as it stood the day before.
 

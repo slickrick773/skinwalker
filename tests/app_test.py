@@ -181,13 +181,13 @@ int main() {
             open.canStart = true;
             open.category = ProfilePads::Cameras;
             open.populate();
-            assert(open.openable(144) && open.openable(144)->count == 19);
+            assert(open.openable(144) && open.openable(144)->count == 20);
             assert(!open.openable(43));  // WATCHGUARD VID: one signal, nothing to open.
             const Size grid{480, 280};
             const auto hits0 = open.hits(grid);
             open.offset = 60;
             open.open(145);
-            assert(open.single() && open.count == 19 && !open.offset);
+            assert(open.single() && open.count == 20 && !open.offset);
             assert(open.entries[0] == 145 && open.entries[8] == 246);  // 70MAI 1 ... NAME BLACKVUE
             assert(!open.openable(144));
             const auto first = open.layout(grid).pad(0, 0);
