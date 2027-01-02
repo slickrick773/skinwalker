@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws the release's screenshots and its short walkthrough film on the desk.
 
-  python3 tools/release_screens.py                 everything, into docs/releases/v0.1.0
+  python3 tools/release_screens.py                 everything, into the release's folder under docs/releases
   python3 tools/release_screens.py --out <folder>  somewhere else
   python3 tools/release_screens.py --no-film       the pictures and sheets only
   python3 tools/release_screens.py --work <folder> keep the build and the raw frames there
@@ -41,6 +41,9 @@ PICTURES = [
     ("02-family-portrait", "upright/family", "The same, upright"),
     ("02-landing-cameras", "side/landing-cameras", "Another place: CAMERAS"),
     ("02-family-cameras", "side/family-cameras", "A larger family opened (DASH CAM)"),
+    ("08-cameras-new", "side/cameras-new", "CAMERAS at its end: the pads v0.3.0 added"),
+    ("08-family-tattile", "side/family-tattile", "A new family opened (TATTILE 1-24)"),
+    ("08-fleet-new", "side/fleet-new", "FLEET at its end: the pads v0.3.0 added"),
     ("03-run-timed", "side/run-003", "A signal running, TIMED: TRANSMITTING, window 1 of 6, time left"),
     ("03-run-quiet", "side/run-018", "The same run in its quiet window"),
     ("03-run-12min", "side/run-12min", "A family pad running at 12 MIN, from the grid"),
@@ -62,6 +65,7 @@ PICTURES = [
 SHEETS = {
     "sheet-1": ["side/landing", "side/run-003", "side/guided-results"],
     "sheet-2": ["side/settings-signals", "side/glossary-list", "side/glossary-entry"],
+    "sheet-3": ["side/cameras-new", "side/family-tattile", "side/fleet-new"],
 }
 # The film: frame, seconds, and what a caption under it would say (written to no picture:
 # this ffmpeg has no drawtext; see captions()).
@@ -283,6 +287,23 @@ int main(int, char** argv) {
         d.press(145, true);
         assert(d.seen("DASH CAM").x);
         d.shot("family-cameras");
+    }
+    {
+        // What v0.3.0 added, at the end of two places: the new pads of CAMERAS, one of them opened, and of FLEET.
+        Desk d{{480, 320}};
+        d.place(ProfilePads::Cameras);
+        for (int i = 0; i < 80 && d.pad(366, true).h < 30; ++i) d.drag(-40);
+        assert(d.pad(366, true).h >= 30);
+        d.shot("cameras-new");
+        d.press(342, true);
+        d.shot("family-tattile");
+    }
+    {
+        Desk d{{480, 320}};
+        d.place(ProfilePads::Fleet);
+        for (int i = 0; i < 80 && d.pad(341, false).h < 44; ++i) d.drag(-40);
+        assert(d.pad(341, false).h >= 44);
+        d.shot("fleet-new");
     }
 }
 '''

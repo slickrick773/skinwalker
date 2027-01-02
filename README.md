@@ -21,12 +21,14 @@ address blocks, invented devices behind them.
 
 <p>
 <img src="docs/releases/v0.1.0/skinwalker-0.1.0.gif" width="49%" alt="A walk through the pages">
-<img src="docs/releases/v0.1.0/04-guided-run.png" width="49%" alt="A guided test running">
+<img src="docs/releases/v0.3.0/04-guided-run.png" width="49%" alt="A guided test running">
 </p>
 
-![The landing page, a signal running, a guided test's results](docs/releases/v0.1.0/sheet-1.png)
+![The landing page, a signal running, a guided test's results](docs/releases/v0.3.0/sheet-1.png)
 
-![Settings, the glossary, one entry](docs/releases/v0.1.0/sheet-2.png)
+![Settings, the glossary, one entry](docs/releases/v0.3.0/sheet-2.png)
+
+![New in v0.3.0: the end of CAMERAS, a plate reader maker's 24 address blocks opened, the end of FLEET](docs/releases/v0.3.0/sheet-3.png)
 
 Desk drawings of the firmware's own pages. The film: [watch it](https://slickrick773.github.io/skinwalker/film/skinwalker-0.1.0.mp4) (42 s, no
 sound). Upright for a phone: [watch it](https://slickrick773.github.io/skinwalker/film/skinwalker-0.1.0-portrait.mp4).
